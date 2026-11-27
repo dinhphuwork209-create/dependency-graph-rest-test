@@ -1,0 +1,59 @@
+{
+  "name": "create-post-then-read-it",
+  "steps": [
+    {
+      "operation_id": "create_post",
+      "inputs": {
+        "body.content": "Request runner example content",
+        "body.title": "Request runner example post"
+      },
+      "save": {
+        "post_id": "id"
+      },
+      "assert": {
+        "status_in": [200],
+        "json_path_exists": ["id"]
+      }
+    },
+    {
+      "operation_id": "get_post",
+      "inputs": {
+        "path.postId": {
+          "$var": "post_id"
+        }
+      },
+      "assert": {
+        "status_in": [200],
+        "json_path_exists": ["id"]
+      }
+    },
+    {
+      "operation_id": "post_comment",
+      "inputs": {
+        "path.postId": {
+          "$var": "post_id"
+        },
+        "body.content": "Comment added by the request runner example"
+      },
+      "assert": {
+        "status_in": [200],
+        "json_path_exists": ["comments"]
+      }
+    },
+    {
+      "operation_id": "get_post",
+      "inputs": {
+        "path.postId": {
+          "$var": "post_id"
+        }
+      },
+      "assert": {
+        "status_in": [200],
+        "json_path_exists": ["comments"],
+        "json_contains": [
+          "Comment added by the request runner example"
+        ]
+      }
+    }
+  ]
+}

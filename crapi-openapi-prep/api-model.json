@@ -1,0 +1,5965 @@
+{
+  "model_version": 1,
+  "source": {
+    "openapi_version": "3.0.1",
+    "api_title": "OWASP crAPI API",
+    "server_urls": [
+      "http://localhost:8888"
+    ]
+  },
+  "counts": {
+    "operations": 46,
+    "openapi_operations": 44,
+    "har_only_operations": 2,
+    "component_schemas": 22
+  },
+  "operations": [
+    {
+      "id": "create_post",
+      "method": "POST",
+      "path": "/community/api/v2/community/posts",
+      "summary": "Create Post",
+      "tags": [
+        "Community / Posts"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "content": {
+                  "type": "string",
+                  "required": false
+                },
+                "title": {
+                  "type": "string",
+                  "required": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "CreatedAt",
+                  "author",
+                  "authorid",
+                  "comments",
+                  "content",
+                  "id",
+                  "title"
+                ],
+                "properties": {
+                  "author": {
+                    "type": "object",
+                    "required": true,
+                    "properties": {
+                      "vehicleid": {
+                        "type": "string",
+                        "format": "uuid",
+                        "required": true
+                      },
+                      "email": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "profile_pic_url": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "nickname": {
+                        "type": "string",
+                        "required": true
+                      }
+                    }
+                  },
+                  "id": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "authorid": {
+                    "type": "number",
+                    "required": true
+                  },
+                  "content": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "CreatedAt": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "title": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "comments": {
+                    "type": "array",
+                    "items": {},
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 1,
+        "statuses": "200x1",
+        "request_field_names": [
+          "content",
+          "title"
+        ],
+        "response_json_keys": [
+          "CreatedAt",
+          "author",
+          "authorid",
+          "comments",
+          "content",
+          "id",
+          "title"
+        ]
+      }
+    },
+    {
+      "id": "get_recent_posts",
+      "method": "GET",
+      "path": "/community/api/v2/community/posts/recent",
+      "summary": "Get Recent Posts",
+      "tags": [
+        "Community / Posts"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "array",
+                "description": "Array of forum posts",
+                "items": {
+                  "type": "object",
+                  "$ref": "#/components/schemas/Post",
+                  "required": [
+                    "CreatedAt",
+                    "author",
+                    "authorid",
+                    "comments",
+                    "content",
+                    "id",
+                    "title"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "required": true
+                    },
+                    "title": {
+                      "type": "string",
+                      "required": true
+                    },
+                    "content": {
+                      "type": "string",
+                      "required": true
+                    },
+                    "author": {
+                      "type": "object",
+                      "$ref": "#/components/schemas/Author",
+                      "required": true,
+                      "properties": {
+                        "nickname": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "email": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "vehicleid": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "profile_pic_url": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "required": true
+                        }
+                      }
+                    },
+                    "comments": {
+                      "type": "array",
+                      "description": "",
+                      "items": {
+                        "type": "string"
+                      },
+                      "required": true
+                    },
+                    "authorid": {
+                      "type": "integer",
+                      "format": "int32",
+                      "required": true
+                    },
+                    "CreatedAt": {
+                      "type": "string",
+                      "required": true
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 4,
+        "statuses": "200x4",
+        "request_field_names": [
+          "limit",
+          "offset"
+        ],
+        "response_json_keys": [
+          "next_offset",
+          "posts",
+          "previous_offset",
+          "total"
+        ]
+      }
+    },
+    {
+      "id": "get_post",
+      "method": "GET",
+      "path": "/community/api/v2/community/posts/{postId}",
+      "summary": "Get Post",
+      "tags": [
+        "Community / Posts"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "postId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/Post",
+                "required": [
+                  "CreatedAt",
+                  "author",
+                  "authorid",
+                  "comments",
+                  "content",
+                  "id",
+                  "title"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "title": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "content": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "author": {
+                    "type": "object",
+                    "$ref": "#/components/schemas/Author",
+                    "required": true,
+                    "properties": {
+                      "nickname": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "email": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "vehicleid": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "profile_pic_url": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "required": true
+                      }
+                    }
+                  },
+                  "comments": {
+                    "type": "array",
+                    "description": "",
+                    "items": {
+                      "type": "string"
+                    },
+                    "required": true
+                  },
+                  "authorid": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": true
+                  },
+                  "CreatedAt": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 2,
+        "statuses": "200x2",
+        "request_field_names": [],
+        "response_json_keys": [
+          "CreatedAt",
+          "author",
+          "authorid",
+          "comments",
+          "content",
+          "id",
+          "title"
+        ]
+      }
+    },
+    {
+      "id": "post_comment",
+      "method": "POST",
+      "path": "/community/api/v2/community/posts/{postId}/comment",
+      "summary": "Post Comment",
+      "tags": [
+        "Community / Posts"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "postId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "content": {
+                  "type": "string",
+                  "required": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "CreatedAt",
+                  "author",
+                  "authorid",
+                  "comments",
+                  "content",
+                  "id",
+                  "title"
+                ],
+                "properties": {
+                  "author": {
+                    "type": "object",
+                    "required": true,
+                    "properties": {
+                      "vehicleid": {
+                        "type": "string",
+                        "format": "uuid",
+                        "required": true
+                      },
+                      "email": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "created_at": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "profile_pic_url": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "nickname": {
+                        "type": "string",
+                        "required": true
+                      }
+                    }
+                  },
+                  "id": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "authorid": {
+                    "type": "number",
+                    "required": true
+                  },
+                  "content": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "CreatedAt": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "title": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "comments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "CreatedAt",
+                        "author",
+                        "content",
+                        "id"
+                      ],
+                      "properties": {
+                        "CreatedAt": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "author": {
+                          "type": "object",
+                          "required": true,
+                          "properties": {
+                            "vehicleid": {
+                              "type": "string",
+                              "format": "uuid",
+                              "required": true
+                            },
+                            "email": {
+                              "type": "string",
+                              "required": true
+                            },
+                            "created_at": {
+                              "type": "string",
+                              "required": true
+                            },
+                            "profile_pic_url": {
+                              "type": "string",
+                              "required": true
+                            },
+                            "nickname": {
+                              "type": "string",
+                              "required": true
+                            }
+                          }
+                        },
+                        "content": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "id": {
+                          "type": "string",
+                          "required": true
+                        }
+                      }
+                    },
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 2,
+        "statuses": "200x2",
+        "request_field_names": [
+          "content"
+        ],
+        "response_json_keys": [
+          "CreatedAt",
+          "author",
+          "authorid",
+          "comments",
+          "content",
+          "id",
+          "title"
+        ]
+      }
+    },
+    {
+      "id": "add_new_coupon",
+      "method": "POST",
+      "path": "/community/api/v2/coupon/new-coupon",
+      "summary": "Add a New Coupon",
+      "tags": [
+        "Community / Coupon"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "$ref": "#/components/schemas/AddCouponRequest",
+              "required": [
+                "amount",
+                "coupon_code"
+              ],
+              "properties": {
+                "coupon_code": {
+                  "type": "string",
+                  "required": true
+                },
+                "amount": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "Coupon Added in database",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "string",
+                "$ref": "#/components/schemas/AddCouponResponse"
+              }
+            }
+          ]
+        },
+        {
+          "status": "400",
+          "description": "Bad Request",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        {
+          "status": "500",
+          "description": "Internal Server Error",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "validate_coupon",
+      "method": "POST",
+      "path": "/community/api/v2/coupon/validate-coupon",
+      "summary": "Validate Coupon",
+      "tags": [
+        "Community / Coupon"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": true,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "$ref": "#/components/schemas/ValidateCouponRequest",
+              "required": [
+                "coupon_code"
+              ],
+              "properties": {
+                "coupon_code": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "Validate coupon response",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/ValidateCouponResponse",
+                "required": [
+                  "CreatedAt",
+                  "amount",
+                  "coupon_code"
+                ],
+                "properties": {
+                  "amount": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "coupon_code": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "CreatedAt": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "400",
+          "description": "Bad Request",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        {
+          "status": "500",
+          "description": "Internal Server Error",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 3,
+        "statuses": "200x1, 500x2",
+        "request_field_names": [
+          "coupon_code"
+        ],
+        "response_json_keys": [
+          "CreatedAt",
+          "amount",
+          "coupon_code"
+        ]
+      }
+    },
+    {
+      "id": "forgot_password",
+      "method": "POST",
+      "path": "/identity/api/auth/forget-password",
+      "summary": "Forgot Password",
+      "tags": [
+        "Identity / Auth"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "required": [
+                "email"
+              ],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "Successfully send OTP",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "404",
+          "description": "Email address not registered",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "login",
+      "method": "POST",
+      "path": "/identity/api/auth/login",
+      "summary": "Login",
+      "tags": [
+        "Identity / Auth"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "required": [
+                "email",
+                "password"
+              ],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "required": true
+                },
+                "password": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/JwtResponse",
+                "required": [],
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "type": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "ROLE_UNDEFINED",
+                      "ROLE_USER",
+                      "ROLE_MECHANIC",
+                      "ROLE_ADMIN"
+                    ],
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "500",
+          "description": "",
+          "content": [
+            {
+              "media_type": "text/plain",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      ],
+      "security": [],
+      "har_observation": {
+        "request_count": 1,
+        "statuses": "200x1",
+        "request_field_names": [
+          "email",
+          "password"
+        ],
+        "response_json_keys": [
+          "message",
+          "mfaRequired",
+          "token",
+          "type"
+        ]
+      }
+    },
+    {
+      "id": "signup",
+      "method": "POST",
+      "path": "/identity/api/auth/signup",
+      "summary": "Sign up",
+      "tags": [
+        "Identity / Auth"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "required": [
+                "email",
+                "name",
+                "number",
+                "password"
+              ],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "required": true
+                },
+                "name": {
+                  "type": "string",
+                  "required": true
+                },
+                "number": {
+                  "type": "string",
+                  "required": true
+                },
+                "password": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "User successfully registered",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "403",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "500",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "login_with_token_v2_7",
+      "method": "POST",
+      "path": "/identity/api/auth/v2.7/user/login-with-token",
+      "summary": "Login with email token - v2.7",
+      "tags": [
+        "Identity / Auth"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": true,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "$ref": "#/components/schemas/LoginWithEmailToken",
+              "required": [
+                "email",
+                "token"
+              ],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "required": true
+                },
+                "token": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "*/*",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/JwtResponse",
+                "required": [],
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "type": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "ROLE_UNDEFINED",
+                      "ROLE_USER",
+                      "ROLE_MECHANIC",
+                      "ROLE_ADMIN"
+                    ],
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "check_otp_v2",
+      "method": "POST",
+      "path": "/identity/api/auth/v2/check-otp",
+      "summary": "Check OTP - Version 2",
+      "tags": [
+        "Identity / Auth"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": true,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "$ref": "#/components/schemas/OtpForm",
+              "required": [
+                "email",
+                "otp",
+                "password"
+              ],
+              "properties": {
+                "otp": {
+                  "type": "string",
+                  "required": true
+                },
+                "password": {
+                  "type": "string",
+                  "required": true
+                },
+                "email": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "OTP verified successfully",
+          "content": [
+            {
+              "media_type": "*/*",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "500",
+          "description": "Invalid OTP",
+          "content": [
+            {
+              "media_type": "*/*",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "check_otp_v3",
+      "method": "POST",
+      "path": "/identity/api/auth/v3/check-otp",
+      "summary": "Check OTP - Version 3",
+      "tags": [
+        "Identity / Auth"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "$ref": "#/components/schemas/OtpForm",
+              "required": [
+                "email",
+                "otp",
+                "password"
+              ],
+              "properties": {
+                "otp": {
+                  "type": "string",
+                  "required": true
+                },
+                "password": {
+                  "type": "string",
+                  "required": true
+                },
+                "email": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "OTP successfully verified",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "500",
+          "description": "Invalid OTP",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "503",
+          "description": "Number of attempts exceeded",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "login_with_token",
+      "method": "POST",
+      "path": "/identity/api/auth/v4.0/user/login-with-token",
+      "summary": "Login with email token",
+      "tags": [
+        "Identity / Auth"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": true,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "$ref": "#/components/schemas/LoginWithEmailToken",
+              "required": [
+                "email",
+                "token"
+              ],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "required": true
+                },
+                "token": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "400",
+          "description": "Email or Password missing",
+          "content": [
+            {
+              "media_type": "*/*",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "403",
+          "description": "Forbidden",
+          "content": [
+            {
+              "media_type": "*/*",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "har_only_post_45",
+      "method": "POST",
+      "path": "/identity/api/auth/verify",
+      "summary": "",
+      "tags": [],
+      "source": [
+        "har"
+      ],
+      "parameters": [],
+      "request_body": null,
+      "responses": [],
+      "security": [],
+      "har_observation": {
+        "request_count": 4,
+        "statuses": "200x4",
+        "request_field_names": [
+          "token"
+        ],
+        "response_json_keys": [
+          "message",
+          "status"
+        ]
+      },
+      "schema_status": "unknown_from_inventory_only"
+    },
+    {
+      "id": "admin_delete_profile_video",
+      "method": "DELETE",
+      "path": "/identity/api/v2/admin/videos/{video_id}",
+      "summary": "Delete Profile Video Admin",
+      "tags": [
+        "Identity / Admin"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "video_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "403",
+          "description": "Forbidden",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "404",
+          "description": "Video not found",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "change_email",
+      "method": "POST",
+      "path": "/identity/api/v2/user/change-email",
+      "summary": "Change user email",
+      "tags": [
+        "Identity / User"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "required": [
+                "new_email",
+                "old_email"
+              ],
+              "properties": {
+                "new_email": {
+                  "type": "string",
+                  "required": true
+                },
+                "old_email": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 1,
+        "statuses": "200x1",
+        "request_field_names": [
+          "new_email",
+          "old_email"
+        ],
+        "response_json_keys": [
+          "message",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "har_only_post_46",
+      "method": "POST",
+      "path": "/identity/api/v2/user/change-phone-number",
+      "summary": "",
+      "tags": [],
+      "source": [
+        "har"
+      ],
+      "parameters": [],
+      "request_body": null,
+      "responses": [],
+      "security": [],
+      "har_observation": {
+        "request_count": 1,
+        "statuses": "200x1",
+        "request_field_names": [
+          "new_number",
+          "old_number"
+        ],
+        "response_json_keys": [
+          "message",
+          "status"
+        ]
+      },
+      "schema_status": "unknown_from_inventory_only"
+    },
+    {
+      "id": "get_dashboard",
+      "method": "GET",
+      "path": "/identity/api/v2/user/dashboard",
+      "summary": "Get user dashboard data",
+      "tags": [
+        "Identity / User"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "available_credit",
+                  "email",
+                  "id",
+                  "name",
+                  "number",
+                  "picture_url",
+                  "role",
+                  "video_id",
+                  "video_name",
+                  "video_url"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "number",
+                    "required": true
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "email": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "number": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "role": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "available_credit": {
+                    "type": "number",
+                    "required": true
+                  },
+                  "video_id": {
+                    "type": "number",
+                    "required": true
+                  },
+                  "video_name": {
+                    "required": true
+                  },
+                  "video_url": {
+                    "required": true
+                  },
+                  "picture_url": {
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "404",
+          "description": "Email not registered",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 5,
+        "statuses": "200x5",
+        "request_field_names": [],
+        "response_json_keys": [
+          "available_credit",
+          "email",
+          "id",
+          "name",
+          "number",
+          "picture_url",
+          "role",
+          "video_id",
+          "video_name",
+          "video_url"
+        ]
+      }
+    },
+    {
+      "id": "update_profile_pic",
+      "method": "POST",
+      "path": "/identity/api/v2/user/pictures",
+      "summary": "Update user profile picture",
+      "tags": [
+        "Identity / User"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "multipart/form-data",
+            "schema": {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "format": "binary",
+                  "required": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "available_credit",
+                  "id",
+                  "name",
+                  "picture",
+                  "status",
+                  "user"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "available_credit": {
+                    "type": "number",
+                    "required": true
+                  },
+                  "id": {
+                    "type": "number",
+                    "required": true
+                  },
+                  "status": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "picture": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "user": {
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "500",
+          "description": "Internal Server Error",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "reset_password",
+      "method": "POST",
+      "path": "/identity/api/v2/user/reset-password",
+      "summary": "Reset Password",
+      "tags": [
+        "Identity / User"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "required": false
+                },
+                "password": {
+                  "type": "string",
+                  "required": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "500",
+          "description": "",
+          "content": [
+            {
+              "media_type": "text/plain",
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "verify_email_token",
+      "method": "POST",
+      "path": "/identity/api/v2/user/verify-email-token",
+      "summary": "Verify Email Token",
+      "tags": [
+        "Identity / User"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "required": [
+                "new_email",
+                "old_email",
+                "token"
+              ],
+              "properties": {
+                "old_email": {
+                  "type": "string",
+                  "required": true
+                },
+                "new_email": {
+                  "type": "string",
+                  "required": true
+                },
+                "token": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "upload_profile_video",
+      "method": "POST",
+      "path": "/identity/api/v2/user/videos",
+      "summary": "Upload User profile video",
+      "tags": [
+        "Identity / User"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "multipart/form-data",
+            "schema": {
+              "type": "object",
+              "required": [
+                "file"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "format": "binary",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/ProfileVideo",
+                "required": [
+                  "conversion_params",
+                  "id",
+                  "video_name"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "number",
+                    "required": true
+                  },
+                  "video_name": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "conversion_params": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "video": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "user": {
+                    "type": "object",
+                    "$ref": "#/components/schemas/User",
+                    "required": false,
+                    "properties": {
+                      "email": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "number": {
+                        "type": "string",
+                        "nullable": true,
+                        "required": false
+                      }
+                    }
+                  },
+                  "profileVideo": {
+                    "type": "string",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "500",
+          "description": "Internal Server Error",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "convert_profile_video",
+      "method": "GET",
+      "path": "/identity/api/v2/user/videos/convert_video",
+      "summary": "Convert Profile Video",
+      "tags": [
+        "Identity / User"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "video_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "*/*",
+              "schema": {
+                "type": "object"
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "delete_profile_video",
+      "method": "DELETE",
+      "path": "/identity/api/v2/user/videos/{video_id}",
+      "summary": "Delete Profile Video by video_id",
+      "tags": [
+        "Identity / User"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "video_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "*/*",
+              "schema": {
+                "type": "object"
+              }
+            }
+          ]
+        },
+        {
+          "status": "403",
+          "description": "Forbidden",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "404",
+          "description": "Video not found",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "get_profile_video",
+      "method": "GET",
+      "path": "/identity/api/v2/user/videos/{video_id}",
+      "summary": "Get User Profile Video",
+      "tags": [
+        "Identity / User"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "video_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/ProfileVideo",
+                "required": [
+                  "conversion_params",
+                  "id",
+                  "video_name"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "number",
+                    "required": true
+                  },
+                  "video_name": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "conversion_params": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "video": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "user": {
+                    "type": "object",
+                    "$ref": "#/components/schemas/User",
+                    "required": false,
+                    "properties": {
+                      "email": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "number": {
+                        "type": "string",
+                        "nullable": true,
+                        "required": false
+                      }
+                    }
+                  },
+                  "profileVideo": {
+                    "type": "string",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "204",
+          "description": "Video not found",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 2,
+        "statuses": "404x2",
+        "request_field_names": [],
+        "response_json_keys": [
+          "message",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "update_profile_video",
+      "method": "PUT",
+      "path": "/identity/api/v2/user/videos/{video_id}",
+      "summary": "Update User Profile Video by video_id",
+      "tags": [
+        "Identity / User"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "video_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      ],
+      "request_body": {
+        "required": true,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "$ref": "#/components/schemas/VideoForm",
+              "required": [],
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "format": "int64",
+                  "required": false
+                },
+                "videoName": {
+                  "type": "string",
+                  "required": false
+                },
+                "video_url": {
+                  "type": "string",
+                  "required": false
+                },
+                "conversion_params": {
+                  "type": "string",
+                  "required": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/ProfileVideo",
+                "required": [
+                  "conversion_params",
+                  "id",
+                  "video_name"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "number",
+                    "required": true
+                  },
+                  "video_name": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "conversion_params": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "video": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "user": {
+                    "type": "object",
+                    "$ref": "#/components/schemas/User",
+                    "required": false,
+                    "properties": {
+                      "email": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "number": {
+                        "type": "string",
+                        "nullable": true,
+                        "required": false
+                      }
+                    }
+                  },
+                  "profileVideo": {
+                    "type": "string",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "204",
+          "description": "Video not found",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "add_vehicle",
+      "method": "POST",
+      "path": "/identity/api/v2/vehicle/add_vehicle",
+      "summary": "Add the user vehicle",
+      "tags": [
+        "Identity / Vehicle"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "required": [
+                "pincode",
+                "vin"
+              ],
+              "properties": {
+                "pincode": {
+                  "type": "string",
+                  "required": true
+                },
+                "vin": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "403",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 5,
+        "statuses": "403x5",
+        "request_field_names": [
+          "pincode",
+          "vin"
+        ],
+        "response_json_keys": [
+          "message",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "vehicle_resend_email",
+      "method": "POST",
+      "path": "/identity/api/v2/vehicle/resend_email",
+      "summary": "Resend Vehicle Details Email",
+      "tags": [
+        "Identity / Vehicle"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "500",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 2,
+        "statuses": "200x2",
+        "request_field_names": [],
+        "response_json_keys": [
+          "message",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "get_vehicles",
+      "method": "GET",
+      "path": "/identity/api/v2/vehicle/vehicles",
+      "summary": "Get user vehicles",
+      "tags": [
+        "Identity / Vehicle"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "model",
+                    "owner",
+                    "pincode",
+                    "status",
+                    "uuid",
+                    "vehicleLocation",
+                    "vin",
+                    "year"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "number",
+                      "required": true
+                    },
+                    "uuid": {
+                      "type": "string",
+                      "required": true
+                    },
+                    "year": {
+                      "type": "number",
+                      "required": true
+                    },
+                    "status": {
+                      "type": "string",
+                      "required": true
+                    },
+                    "vin": {
+                      "type": "string",
+                      "required": true
+                    },
+                    "pincode": {
+                      "type": "string",
+                      "required": true
+                    },
+                    "owner": {
+                      "type": "object",
+                      "$ref": "#/components/schemas/User",
+                      "required": true,
+                      "properties": {
+                        "email": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "number": {
+                          "type": "string",
+                          "nullable": true,
+                          "required": false
+                        }
+                      }
+                    },
+                    "model": {
+                      "type": "object",
+                      "required": true,
+                      "properties": {
+                        "model": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "fuel_type": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "vehicle_img": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "id": {
+                          "type": "number",
+                          "required": true
+                        },
+                        "vehiclecompany": {
+                          "type": "object",
+                          "required": true,
+                          "properties": {
+                            "id": {
+                              "type": "number",
+                              "required": true
+                            },
+                            "name": {
+                              "type": "string",
+                              "required": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "vehicleLocation": {
+                      "type": "object",
+                      "required": true,
+                      "properties": {
+                        "id": {
+                          "type": "number",
+                          "required": true
+                        },
+                        "latitude": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "longitude": {
+                          "type": "string",
+                          "required": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "500",
+          "description": "Internal Server Error",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 4,
+        "statuses": "200x4",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "get_location",
+      "method": "GET",
+      "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+      "summary": "Get Vehicle Location",
+      "tags": [
+        "Identity / Vehicle"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "vehicleId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "carId",
+                  "fullName",
+                  "vehicleLocation"
+                ],
+                "properties": {
+                  "carId": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "fullName": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "vehicleLocation": {
+                    "type": "object",
+                    "required": true,
+                    "properties": {
+                      "id": {
+                        "type": "number",
+                        "required": true
+                      },
+                      "latitude": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "longitude": {
+                        "type": "string",
+                        "required": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "404",
+          "description": "Invalid vehicle_id for User",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/CRAPIResponse",
+                "required": [],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": false
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "get_workshop_users_all",
+      "method": "GET",
+      "path": "/workshop/api/management/users/all",
+      "summary": "Get Workshop Users Detail",
+      "tags": [
+        "Workshop / Shop"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "users"
+                ],
+                "properties": {
+                  "users": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "available_credit",
+                        "user"
+                      ],
+                      "properties": {
+                        "available_credit": {
+                          "type": "integer",
+                          "format": "float",
+                          "required": true
+                        },
+                        "user": {
+                          "type": "object",
+                          "required": true,
+                          "properties": {
+                            "email": {
+                              "type": "string",
+                              "required": true
+                            },
+                            "number": {
+                              "type": "string",
+                              "required": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "get_mechanics",
+      "method": "GET",
+      "path": "/workshop/api/mechanic/",
+      "summary": "Get Mechanics",
+      "tags": [
+        "Workshop / Mechanic"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "mechanics"
+                ],
+                "properties": {
+                  "mechanics": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "mechanic_code",
+                        "user"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "number",
+                          "required": true
+                        },
+                        "mechanic_code": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "user": {
+                          "type": "object",
+                          "required": true,
+                          "properties": {
+                            "email": {
+                              "type": "string",
+                              "required": true
+                            },
+                            "number": {
+                              "type": "string",
+                              "required": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "get_report_byID",
+      "method": "GET",
+      "path": "/workshop/api/mechanic/mechanic_report",
+      "summary": "Get Service Report",
+      "tags": [
+        "Workshop / Mechanic"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "report_id",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "created_on",
+                  "id",
+                  "mechanic",
+                  "problem_details",
+                  "status",
+                  "vehicle"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": true
+                  },
+                  "mechanic": {
+                    "type": "object",
+                    "required": true,
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "format": "int32",
+                        "required": true
+                      },
+                      "mechanic_code": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "user": {
+                        "type": "object",
+                        "required": true,
+                        "properties": {
+                          "email": {
+                            "type": "string",
+                            "required": true
+                          },
+                          "number": {
+                            "type": "string",
+                            "required": true
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "vehicle": {
+                    "type": "object",
+                    "required": true,
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "format": "int32",
+                        "required": true
+                      },
+                      "vin": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "owner": {
+                        "type": "object",
+                        "required": true,
+                        "properties": {
+                          "email": {
+                            "type": "string",
+                            "required": true
+                          },
+                          "number": {
+                            "type": "string",
+                            "required": true
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "problem_details": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "status": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "created_on": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "create_service_report",
+      "method": "GET",
+      "path": "/workshop/api/mechanic/receive_report",
+      "summary": "Create and Assign a Service Report",
+      "tags": [
+        "Workshop / Mechanic"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "mechanic_code",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "problem_details",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "vin",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "report_link",
+                  "sent"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "required": true
+                  },
+                  "sent": {
+                    "type": "boolean",
+                    "required": true
+                  },
+                  "report_link": {
+                    "type": "string",
+                    "format": "url",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "400",
+          "description": "Bad Request!",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object"
+              }
+            }
+          ]
+        }
+      ],
+      "security": [],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "get_service_requests_for_mechanic",
+      "method": "GET",
+      "path": "/workshop/api/mechanic/service_requests",
+      "summary": "Get Service Reports for a Mechanic",
+      "tags": [
+        "Workshop / Mechanic"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/ServiceRequests",
+                "required": [
+                  "service_requests"
+                ],
+                "properties": {
+                  "service_requests": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "created_on",
+                        "id",
+                        "mechanic",
+                        "vehicle"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "required": true
+                        },
+                        "mechanic": {
+                          "type": "object",
+                          "required": true,
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "required": true
+                            },
+                            "mechanic_code": {
+                              "type": "string",
+                              "required": true
+                            },
+                            "user": {
+                              "type": "object",
+                              "required": true,
+                              "properties": {
+                                "email": {
+                                  "type": "string",
+                                  "required": true
+                                },
+                                "number": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "required": false
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "vehicle": {
+                          "type": "object",
+                          "required": true,
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "required": true
+                            },
+                            "vin": {
+                              "type": "string",
+                              "required": true
+                            },
+                            "owner": {
+                              "type": "object",
+                              "required": true,
+                              "properties": {
+                                "email": {
+                                  "type": "string",
+                                  "required": true
+                                },
+                                "number": {
+                                  "type": "string",
+                                  "nullable": true,
+                                  "required": false
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "problem_details": {
+                          "type": "string",
+                          "required": false
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "completed",
+                            "cancelled",
+                            "inprogress"
+                          ],
+                          "required": false
+                        },
+                        "created_on": {
+                          "type": "string",
+                          "format": "date-time",
+                          "required": true
+                        }
+                      }
+                    },
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "401",
+          "description": "Unauthorized",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "403",
+          "description": "Forbidden",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "mechanic_signup",
+      "method": "POST",
+      "path": "/workshop/api/mechanic/signup",
+      "summary": "New Mechanic Signup",
+      "tags": [
+        "Workshop / Mechanic"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": true,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "required": [
+                "email",
+                "mechanic_code",
+                "name",
+                "number",
+                "password"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "required": true
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email",
+                  "required": true
+                },
+                "number": {
+                  "type": "string",
+                  "required": true
+                },
+                "password": {
+                  "type": "string",
+                  "required": true
+                },
+                "mechanic_code": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "400",
+          "description": "Bad Request!",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "contact_mechanic",
+      "method": "POST",
+      "path": "/workshop/api/merchant/contact_mechanic",
+      "summary": "Contact Mechanic",
+      "tags": [
+        "Workshop / Mechanic"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "required": [
+                "mechanic_api",
+                "mechanic_code",
+                "number_of_repeats",
+                "problem_details",
+                "repeat_request_if_failed",
+                "vin"
+              ],
+              "properties": {
+                "number_of_repeats": {
+                  "type": "number",
+                  "required": true
+                },
+                "mechanic_api": {
+                  "type": "string",
+                  "required": true
+                },
+                "vin": {
+                  "type": "string",
+                  "required": true
+                },
+                "repeat_request_if_failed": {
+                  "type": "boolean",
+                  "required": true
+                },
+                "problem_details": {
+                  "type": "string",
+                  "required": true
+                },
+                "mechanic_code": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "response_from_mechanic_api",
+                  "status"
+                ],
+                "properties": {
+                  "response_from_mechanic_api": {
+                    "type": "object",
+                    "required": true,
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "format": "int32",
+                        "required": true
+                      },
+                      "sent": {
+                        "type": "boolean",
+                        "required": true
+                      },
+                      "report_link": {
+                        "type": "string",
+                        "required": true
+                      }
+                    }
+                  },
+                  "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "400",
+          "description": "Bad Request!",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "503",
+          "description": "Service Unavailable",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "apply_coupon",
+      "method": "POST",
+      "path": "/workshop/api/shop/apply_coupon",
+      "summary": "Apply Coupon",
+      "tags": [
+        "Workshop / Shop"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": false,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "$ref": "#/components/schemas/ApplyCouponRequest",
+              "required": [
+                "amount",
+                "coupon_code"
+              ],
+              "properties": {
+                "amount": {
+                  "type": "integer",
+                  "required": true
+                },
+                "coupon_code": {
+                  "type": "string",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/ApplyCouponResponse",
+                "required": [
+                  "credit",
+                  "message"
+                ],
+                "properties": {
+                  "credit": {
+                    "type": "integer",
+                    "required": true
+                  },
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "400",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 1,
+        "statuses": "200x1",
+        "request_field_names": [
+          "amount",
+          "coupon_code"
+        ],
+        "response_json_keys": [
+          "credit",
+          "message"
+        ]
+      }
+    },
+    {
+      "id": "create_order",
+      "method": "POST",
+      "path": "/workshop/api/shop/orders",
+      "summary": "Create Order",
+      "tags": [
+        "Workshop / Shop"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": true,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "$ref": "#/components/schemas/ProductQuantity",
+              "required": [
+                "product_id",
+                "quantity"
+              ],
+              "properties": {
+                "product_id": {
+                  "type": "integer",
+                  "required": true
+                },
+                "quantity": {
+                  "type": "integer",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "credit",
+                  "id",
+                  "message"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "required": true
+                  },
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "credit": {
+                    "type": "number",
+                    "format": "float",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "400",
+          "description": "Bad Request!",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 2,
+        "statuses": "200x2",
+        "request_field_names": [
+          "product_id",
+          "quantity"
+        ],
+        "response_json_keys": [
+          "credit",
+          "id",
+          "message"
+        ]
+      }
+    },
+    {
+      "id": "get_orders",
+      "method": "GET",
+      "path": "/workshop/api/shop/orders/all",
+      "summary": "Get Orders",
+      "tags": [
+        "Workshop / Shop"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "orders"
+                ],
+                "properties": {
+                  "orders": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "created_on",
+                        "id",
+                        "product",
+                        "quantity",
+                        "status",
+                        "user"
+                      ],
+                      "properties": {
+                        "quantity": {
+                          "type": "number",
+                          "required": true
+                        },
+                        "id": {
+                          "type": "number",
+                          "required": true
+                        },
+                        "status": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "created_on": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "user": {
+                          "type": "object",
+                          "required": true,
+                          "properties": {
+                            "email": {
+                              "type": "string",
+                              "required": true
+                            },
+                            "number": {
+                              "type": "string",
+                              "required": true
+                            }
+                          }
+                        },
+                        "product": {
+                          "type": "object",
+                          "required": true,
+                          "properties": {
+                            "id": {
+                              "type": "number",
+                              "required": true
+                            },
+                            "image_url": {
+                              "type": "string",
+                              "required": true
+                            },
+                            "name": {
+                              "type": "string",
+                              "required": true
+                            },
+                            "price": {
+                              "type": "string",
+                              "required": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 5,
+        "statuses": "200x5",
+        "request_field_names": [
+          "limit",
+          "offset"
+        ],
+        "response_json_keys": [
+          "count",
+          "next_offset",
+          "orders",
+          "previous_offset"
+        ]
+      }
+    },
+    {
+      "id": "return_order",
+      "method": "POST",
+      "path": "/workshop/api/shop/orders/return_order",
+      "summary": "Return Order",
+      "tags": [
+        "Workshop / Shop"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "order_id",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message",
+                  "order",
+                  "qr_code_url"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "order": {
+                    "type": "object",
+                    "$ref": "#/components/schemas/Order",
+                    "required": true,
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "required": true
+                      },
+                      "user": {
+                        "type": "object",
+                        "$ref": "#/components/schemas/User",
+                        "required": true,
+                        "properties": {
+                          "email": {
+                            "type": "string",
+                            "required": true
+                          },
+                          "number": {
+                            "type": "string",
+                            "nullable": true,
+                            "required": false
+                          }
+                        }
+                      },
+                      "product": {
+                        "type": "object",
+                        "$ref": "#/components/schemas/Product",
+                        "required": true,
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "required": true
+                          },
+                          "name": {
+                            "type": "string",
+                            "required": true
+                          },
+                          "price": {
+                            "type": "string",
+                            "format": "decimal",
+                            "required": true
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "format": "url",
+                            "required": true
+                          }
+                        }
+                      },
+                      "quantity": {
+                        "type": "integer",
+                        "required": false
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "delivered",
+                          "return pending",
+                          "returned"
+                        ],
+                        "$ref": "#/components/schemas/OrderStatusEnum",
+                        "required": false
+                      },
+                      "created_on": {
+                        "type": "string",
+                        "format": "date-time",
+                        "required": true
+                      }
+                    }
+                  },
+                  "qr_code_url": {
+                    "type": "string",
+                    "format": "url",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "400",
+          "description": "Bad Request!",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "403",
+          "description": "Forbidden!",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 1,
+        "statuses": "200x1",
+        "request_field_names": [
+          "order_id"
+        ],
+        "response_json_keys": [
+          "message",
+          "order",
+          "qr_code_url"
+        ]
+      }
+    },
+    {
+      "id": "get_order_byID",
+      "method": "GET",
+      "path": "/workshop/api/shop/orders/{order_id}",
+      "summary": "Get Order Based on ID",
+      "tags": [
+        "Workshop / Shop"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "order_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "orders"
+                ],
+                "properties": {
+                  "orders": {
+                    "type": "object",
+                    "$ref": "#/components/schemas/Order",
+                    "required": true,
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "required": true
+                      },
+                      "user": {
+                        "type": "object",
+                        "$ref": "#/components/schemas/User",
+                        "required": true,
+                        "properties": {
+                          "email": {
+                            "type": "string",
+                            "required": true
+                          },
+                          "number": {
+                            "type": "string",
+                            "nullable": true,
+                            "required": false
+                          }
+                        }
+                      },
+                      "product": {
+                        "type": "object",
+                        "$ref": "#/components/schemas/Product",
+                        "required": true,
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "required": true
+                          },
+                          "name": {
+                            "type": "string",
+                            "required": true
+                          },
+                          "price": {
+                            "type": "string",
+                            "format": "decimal",
+                            "required": true
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "format": "url",
+                            "required": true
+                          }
+                        }
+                      },
+                      "quantity": {
+                        "type": "integer",
+                        "required": false
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "delivered",
+                          "return pending",
+                          "returned"
+                        ],
+                        "$ref": "#/components/schemas/OrderStatusEnum",
+                        "required": false
+                      },
+                      "created_on": {
+                        "type": "string",
+                        "format": "date-time",
+                        "required": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "403",
+          "description": "Forbidden!",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 2,
+        "statuses": "200x2",
+        "request_field_names": [],
+        "response_json_keys": [
+          "order",
+          "payment"
+        ]
+      }
+    },
+    {
+      "id": "update_order",
+      "method": "PUT",
+      "path": "/workshop/api/shop/orders/{order_id}",
+      "summary": "Update Order",
+      "tags": [
+        "Workshop / Shop"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "order_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "request_body": {
+        "required": true,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "$ref": "#/components/schemas/ProductQuantity",
+              "required": [
+                "product_id",
+                "quantity"
+              ],
+              "properties": {
+                "product_id": {
+                  "type": "integer",
+                  "required": true
+                },
+                "quantity": {
+                  "type": "integer",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "orders"
+                ],
+                "properties": {
+                  "orders": {
+                    "type": "object",
+                    "$ref": "#/components/schemas/Order",
+                    "required": true,
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "required": true
+                      },
+                      "user": {
+                        "type": "object",
+                        "$ref": "#/components/schemas/User",
+                        "required": true,
+                        "properties": {
+                          "email": {
+                            "type": "string",
+                            "required": true
+                          },
+                          "number": {
+                            "type": "string",
+                            "nullable": true,
+                            "required": false
+                          }
+                        }
+                      },
+                      "product": {
+                        "type": "object",
+                        "$ref": "#/components/schemas/Product",
+                        "required": true,
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "required": true
+                          },
+                          "name": {
+                            "type": "string",
+                            "required": true
+                          },
+                          "price": {
+                            "type": "string",
+                            "format": "decimal",
+                            "required": true
+                          },
+                          "image_url": {
+                            "type": "string",
+                            "format": "url",
+                            "required": true
+                          }
+                        }
+                      },
+                      "quantity": {
+                        "type": "integer",
+                        "required": false
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "delivered",
+                          "return pending",
+                          "returned"
+                        ],
+                        "$ref": "#/components/schemas/OrderStatusEnum",
+                        "required": false
+                      },
+                      "created_on": {
+                        "type": "string",
+                        "format": "date-time",
+                        "required": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "400",
+          "description": "Bad Request!",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "403",
+          "description": "Forbidden!",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "get_products",
+      "method": "GET",
+      "path": "/workshop/api/shop/products",
+      "summary": "Get Products",
+      "tags": [
+        "Workshop / Shop"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "required": [
+                  "credit",
+                  "products"
+                ],
+                "properties": {
+                  "credit": {
+                    "type": "number",
+                    "required": true
+                  },
+                  "products": {
+                    "type": "array",
+                    "$ref": "#/components/schemas/Products",
+                    "items": {
+                      "type": "object",
+                      "$ref": "#/components/schemas/Product",
+                      "required": [
+                        "id",
+                        "image_url",
+                        "name",
+                        "price"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "required": true
+                        },
+                        "name": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "price": {
+                          "type": "string",
+                          "format": "decimal",
+                          "required": true
+                        },
+                        "image_url": {
+                          "type": "string",
+                          "format": "url",
+                          "required": true
+                        }
+                      }
+                    },
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 5,
+        "statuses": "200x5",
+        "request_field_names": [
+          "limit",
+          "offset"
+        ],
+        "response_json_keys": [
+          "count",
+          "credit",
+          "next_offset",
+          "previous_offset",
+          "products"
+        ]
+      }
+    },
+    {
+      "id": "add_new_product",
+      "method": "POST",
+      "path": "/workshop/api/shop/products",
+      "summary": "Add A New Product",
+      "tags": [
+        "Workshop / Shop"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [],
+      "request_body": {
+        "required": true,
+        "content": [
+          {
+            "media_type": "application/json",
+            "schema": {
+              "type": "object",
+              "$ref": "#/components/schemas/NewProduct",
+              "required": [
+                "image_url",
+                "name",
+                "price"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "required": true
+                },
+                "price": {
+                  "type": "string",
+                  "format": "decimal",
+                  "required": true
+                },
+                "image_url": {
+                  "type": "string",
+                  "format": "url",
+                  "required": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "responses": [
+        {
+          "status": "200",
+          "description": "OK",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object",
+                "$ref": "#/components/schemas/Product",
+                "required": [
+                  "id",
+                  "image_url",
+                  "name",
+                  "price"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "required": true
+                  },
+                  "name": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "price": {
+                    "type": "string",
+                    "format": "decimal",
+                    "required": true
+                  },
+                  "image_url": {
+                    "type": "string",
+                    "format": "url",
+                    "required": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "status": "400",
+          "description": "Bad Request!",
+          "content": [
+            {
+              "media_type": "application/json",
+              "schema": {
+                "type": "object"
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {
+          "bearerAuth": []
+        }
+      ],
+      "har_observation": {
+        "request_count": 0,
+        "statuses": "",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    },
+    {
+      "id": "get_workshop_qr_code",
+      "method": "GET",
+      "path": "/workshop/api/shop/return_qr_code",
+      "summary": "Get Workshop",
+      "tags": [
+        "Workshop / Shop"
+      ],
+      "source": [
+        "openapi",
+        "har"
+      ],
+      "parameters": [
+        {
+          "name": "Accept",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "request_body": null,
+      "responses": [
+        {
+          "status": "200",
+          "description": "QR Code PNG Image",
+          "content": [
+            {
+              "media_type": "",
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          ]
+        }
+      ],
+      "security": [
+        {}
+      ],
+      "har_observation": {
+        "request_count": 1,
+        "statuses": "200x1",
+        "request_field_names": [],
+        "response_json_keys": []
+      }
+    }
+  ],
+  "schemas": [
+    {
+      "name": "Order",
+      "schema": {
+        "type": "object",
+        "required": [
+          "created_on",
+          "id",
+          "product",
+          "user"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "required": true
+          },
+          "user": {
+            "type": "object",
+            "$ref": "#/components/schemas/User",
+            "required": true,
+            "properties": {
+              "email": {
+                "type": "string",
+                "required": true
+              },
+              "number": {
+                "type": "string",
+                "nullable": true,
+                "required": false
+              }
+            }
+          },
+          "product": {
+            "type": "object",
+            "$ref": "#/components/schemas/Product",
+            "required": true,
+            "properties": {
+              "id": {
+                "type": "integer",
+                "required": true
+              },
+              "name": {
+                "type": "string",
+                "required": true
+              },
+              "price": {
+                "type": "string",
+                "format": "decimal",
+                "required": true
+              },
+              "image_url": {
+                "type": "string",
+                "format": "url",
+                "required": true
+              }
+            }
+          },
+          "quantity": {
+            "type": "integer",
+            "required": false
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "delivered",
+              "return pending",
+              "returned"
+            ],
+            "$ref": "#/components/schemas/OrderStatusEnum",
+            "required": false
+          },
+          "created_on": {
+            "type": "string",
+            "format": "date-time",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "User",
+      "schema": {
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "required": true
+          },
+          "number": {
+            "type": "string",
+            "nullable": true,
+            "required": false
+          }
+        }
+      }
+    },
+    {
+      "name": "NewProduct",
+      "schema": {
+        "type": "object",
+        "required": [
+          "image_url",
+          "name",
+          "price"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "required": true
+          },
+          "price": {
+            "type": "string",
+            "format": "decimal",
+            "required": true
+          },
+          "image_url": {
+            "type": "string",
+            "format": "url",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "Products",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "$ref": "#/components/schemas/Product",
+          "required": [
+            "id",
+            "image_url",
+            "name",
+            "price"
+          ],
+          "properties": {
+            "id": {
+              "type": "integer",
+              "required": true
+            },
+            "name": {
+              "type": "string",
+              "required": true
+            },
+            "price": {
+              "type": "string",
+              "format": "decimal",
+              "required": true
+            },
+            "image_url": {
+              "type": "string",
+              "format": "url",
+              "required": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Product",
+      "schema": {
+        "type": "object",
+        "required": [
+          "id",
+          "image_url",
+          "name",
+          "price"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "required": true
+          },
+          "name": {
+            "type": "string",
+            "required": true
+          },
+          "price": {
+            "type": "string",
+            "format": "decimal",
+            "required": true
+          },
+          "image_url": {
+            "type": "string",
+            "format": "url",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "OrderStatusEnum",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "delivered",
+          "return pending",
+          "returned"
+        ]
+      }
+    },
+    {
+      "name": "ProductQuantity",
+      "schema": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "quantity"
+        ],
+        "properties": {
+          "product_id": {
+            "type": "integer",
+            "required": true
+          },
+          "quantity": {
+            "type": "integer",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "Post",
+      "schema": {
+        "type": "object",
+        "required": [
+          "CreatedAt",
+          "author",
+          "authorid",
+          "comments",
+          "content",
+          "id",
+          "title"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "required": true
+          },
+          "title": {
+            "type": "string",
+            "required": true
+          },
+          "content": {
+            "type": "string",
+            "required": true
+          },
+          "author": {
+            "type": "object",
+            "$ref": "#/components/schemas/Author",
+            "required": true,
+            "properties": {
+              "nickname": {
+                "type": "string",
+                "required": true
+              },
+              "email": {
+                "type": "string",
+                "required": true
+              },
+              "vehicleid": {
+                "type": "string",
+                "required": true
+              },
+              "profile_pic_url": {
+                "type": "string",
+                "required": true
+              },
+              "created_at": {
+                "type": "string",
+                "required": true
+              }
+            }
+          },
+          "comments": {
+            "type": "array",
+            "description": "",
+            "items": {
+              "type": "string"
+            },
+            "required": true
+          },
+          "authorid": {
+            "type": "integer",
+            "format": "int32",
+            "required": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "Author",
+      "schema": {
+        "type": "object",
+        "required": [
+          "created_at",
+          "email",
+          "nickname",
+          "profile_pic_url",
+          "vehicleid"
+        ],
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "required": true
+          },
+          "email": {
+            "type": "string",
+            "required": true
+          },
+          "vehicleid": {
+            "type": "string",
+            "required": true
+          },
+          "profile_pic_url": {
+            "type": "string",
+            "required": true
+          },
+          "created_at": {
+            "type": "string",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "VideoForm",
+      "schema": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "required": false
+          },
+          "videoName": {
+            "type": "string",
+            "required": false
+          },
+          "video_url": {
+            "type": "string",
+            "required": false
+          },
+          "conversion_params": {
+            "type": "string",
+            "required": false
+          }
+        }
+      }
+    },
+    {
+      "name": "CRAPIResponse",
+      "schema": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "message": {
+            "type": "string",
+            "required": false
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "required": false
+          }
+        }
+      }
+    },
+    {
+      "name": "OtpForm",
+      "schema": {
+        "type": "object",
+        "required": [
+          "email",
+          "otp",
+          "password"
+        ],
+        "properties": {
+          "otp": {
+            "type": "string",
+            "required": true
+          },
+          "password": {
+            "type": "string",
+            "required": true
+          },
+          "email": {
+            "type": "string",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "JwtResponse",
+      "schema": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "token": {
+            "type": "string",
+            "required": false
+          },
+          "type": {
+            "type": "string",
+            "required": false
+          },
+          "message": {
+            "type": "string",
+            "required": false
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "ROLE_UNDEFINED",
+              "ROLE_USER",
+              "ROLE_MECHANIC",
+              "ROLE_ADMIN"
+            ],
+            "required": false
+          }
+        }
+      }
+    },
+    {
+      "name": "LoginWithEmailToken",
+      "schema": {
+        "type": "object",
+        "required": [
+          "email",
+          "token"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "required": true
+          },
+          "token": {
+            "type": "string",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "ProfileVideo",
+      "schema": {
+        "type": "object",
+        "required": [
+          "conversion_params",
+          "id",
+          "video_name"
+        ],
+        "properties": {
+          "id": {
+            "type": "number",
+            "required": true
+          },
+          "video_name": {
+            "type": "string",
+            "required": true
+          },
+          "conversion_params": {
+            "type": "string",
+            "required": true
+          },
+          "video": {
+            "type": "string",
+            "required": false
+          },
+          "user": {
+            "type": "object",
+            "$ref": "#/components/schemas/User",
+            "required": false,
+            "properties": {
+              "email": {
+                "type": "string",
+                "required": true
+              },
+              "number": {
+                "type": "string",
+                "nullable": true,
+                "required": false
+              }
+            }
+          },
+          "profileVideo": {
+            "type": "string",
+            "required": false
+          }
+        }
+      }
+    },
+    {
+      "name": "ApplyCouponRequest",
+      "schema": {
+        "type": "object",
+        "required": [
+          "amount",
+          "coupon_code"
+        ],
+        "properties": {
+          "amount": {
+            "type": "integer",
+            "required": true
+          },
+          "coupon_code": {
+            "type": "string",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "ApplyCouponResponse",
+      "schema": {
+        "type": "object",
+        "required": [
+          "credit",
+          "message"
+        ],
+        "properties": {
+          "credit": {
+            "type": "integer",
+            "required": true
+          },
+          "message": {
+            "type": "string",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "AddCouponRequest",
+      "schema": {
+        "type": "object",
+        "required": [
+          "amount",
+          "coupon_code"
+        ],
+        "properties": {
+          "coupon_code": {
+            "type": "string",
+            "required": true
+          },
+          "amount": {
+            "type": "string",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "AddCouponResponse",
+      "schema": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "ValidateCouponRequest",
+      "schema": {
+        "type": "object",
+        "required": [
+          "coupon_code"
+        ],
+        "properties": {
+          "coupon_code": {
+            "type": "string",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "ValidateCouponResponse",
+      "schema": {
+        "type": "object",
+        "required": [
+          "CreatedAt",
+          "amount",
+          "coupon_code"
+        ],
+        "properties": {
+          "amount": {
+            "type": "string",
+            "required": true
+          },
+          "coupon_code": {
+            "type": "string",
+            "required": true
+          },
+          "CreatedAt": {
+            "type": "string",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "name": "ServiceRequests",
+      "schema": {
+        "type": "object",
+        "required": [
+          "service_requests"
+        ],
+        "properties": {
+          "service_requests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "created_on",
+                "id",
+                "mechanic",
+                "vehicle"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "required": true
+                },
+                "mechanic": {
+                  "type": "object",
+                  "required": true,
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "required": true
+                    },
+                    "mechanic_code": {
+                      "type": "string",
+                      "required": true
+                    },
+                    "user": {
+                      "type": "object",
+                      "required": true,
+                      "properties": {
+                        "email": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "number": {
+                          "type": "string",
+                          "nullable": true,
+                          "required": false
+                        }
+                      }
+                    }
+                  }
+                },
+                "vehicle": {
+                  "type": "object",
+                  "required": true,
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "required": true
+                    },
+                    "vin": {
+                      "type": "string",
+                      "required": true
+                    },
+                    "owner": {
+                      "type": "object",
+                      "required": true,
+                      "properties": {
+                        "email": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "number": {
+                          "type": "string",
+                          "nullable": true,
+                          "required": false
+                        }
+                      }
+                    }
+                  }
+                },
+                "problem_details": {
+                  "type": "string",
+                  "required": false
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "completed",
+                    "cancelled",
+                    "inprogress"
+                  ],
+                  "required": false
+                },
+                "created_on": {
+                  "type": "string",
+                  "format": "date-time",
+                  "required": true
+                }
+              }
+            },
+            "required": true
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "HAR inventory có tên trường và thống kê, nhưng không có đầy đủ schema payload.",
+    "Các route chỉ có trong HAR được giữ lại với schema request/response chưa biết.",
+    "Chương trình chỉ đọc file cục bộ, không gửi request hay phát lại traffic."
+  ]
+}

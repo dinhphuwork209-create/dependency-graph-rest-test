@@ -1,0 +1,67 @@
+{
+  "name": "llm-create-comment-and-verify",
+  "steps": [
+    {
+      "operation_id": "create_post",
+      "inputs": {
+        "body.content": {
+          "$llm": "Write one short, harmless sentence for a test post."
+        },
+        "body.title": {
+          "$llm": "Write a short, harmless test post title."
+        }
+      },
+      "save": {
+        "post_id": "id"
+      },
+      "assert": {
+        "status_in": [200],
+        "json_path_exists": ["id"]
+      }
+    },
+    {
+      "operation_id": "get_post",
+      "inputs": {
+        "path.postId": {
+          "$var": "post_id"
+        }
+      },
+      "assert": {
+        "status_in": [200],
+        "json_path_exists": ["id"]
+      }
+    },
+    {
+      "operation_id": "post_comment",
+      "inputs": {
+        "path.postId": {
+          "$var": "post_id"
+        },
+        "body.content": {
+          "$llm": "Write one short, harmless comment related to the test post."
+        }
+      },
+      "assert": {
+        "status_in": [200],
+        "json_path_exists": ["comments"]
+      }
+    },
+    {
+      "operation_id": "get_post",
+      "inputs": {
+        "path.postId": {
+          "$var": "post_id"
+        }
+      },
+      "assert": {
+        "status_in": [200],
+        "json_path_exists": ["comments"],
+        "json_contains": [
+          {
+            "$input_ref": "3.body.content"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+﻿source,method,path,operation_id,openapi_inputs,body_content_types,har_requests,har_statuses,har_input_field_names,response_json_keys
+OpenAPI,POST,/community/api/v2/community/posts,create_post,"content:body, title:body",application/json,1,200x1,"content, title","CreatedAt, author, authorid, comments, content, id, title"
+OpenAPI,GET,/community/api/v2/community/posts/recent,get_recent_posts,"limit:query, offset:query",,4,200x4,"limit, offset","next_offset, posts, previous_offset, total"
+OpenAPI,GET,/community/api/v2/community/posts/{postId},get_post,postId:path,,2,200x2,,"CreatedAt, author, authorid, comments, content, id, title"
+OpenAPI,POST,/community/api/v2/community/posts/{postId}/comment,post_comment,"postId:path, content:body",application/json,2,200x2,content,"CreatedAt, author, authorid, comments, content, id, title"
+OpenAPI,POST,/community/api/v2/coupon/new-coupon,add_new_coupon,"coupon_code:body, amount:body",application/json,0,,,
+OpenAPI,POST,/community/api/v2/coupon/validate-coupon,validate_coupon,coupon_code:body,application/json,3,"200x1, 500x2",coupon_code,"CreatedAt, amount, coupon_code"
+OpenAPI,POST,/identity/api/auth/forget-password,forgot_password,email:body,application/json,0,,,
+OpenAPI,POST,/identity/api/auth/login,login,"email:body, password:body",application/json,1,200x1,"email, password","message, mfaRequired, token, type"
+OpenAPI,POST,/identity/api/auth/signup,signup,"email:body, name:body, number:body, password:body",application/json,0,,,
+OpenAPI,POST,/identity/api/auth/v2.7/user/login-with-token,login_with_token_v2_7,"email:body, token:body",application/json,0,,,
+OpenAPI,POST,/identity/api/auth/v2/check-otp,check_otp_v2,"otp:body, password:body, email:body",application/json,0,,,
+OpenAPI,POST,/identity/api/auth/v3/check-otp,check_otp_v3,"otp:body, password:body, email:body",application/json,0,,,
+OpenAPI,POST,/identity/api/auth/v4.0/user/login-with-token,login_with_token,"email:body, token:body",application/json,0,,,
+OpenAPI,DELETE,/identity/api/v2/admin/videos/{video_id},admin_delete_profile_video,video_id:path,,0,,,
+OpenAPI,POST,/identity/api/v2/user/change-email,change_email,"new_email:body, old_email:body",application/json,1,200x1,"new_email, old_email","message, status"
+OpenAPI,GET,/identity/api/v2/user/dashboard,get_dashboard,,,5,200x5,,"available_credit, email, id, name, number, picture_url, role, video_id, video_name, video_url"
+OpenAPI,POST,/identity/api/v2/user/pictures,update_profile_pic,file:body,multipart/form-data,0,,,
+OpenAPI,POST,/identity/api/v2/user/reset-password,reset_password,"email:body, password:body",application/json,0,,,
+OpenAPI,POST,/identity/api/v2/user/verify-email-token,verify_email_token,"old_email:body, new_email:body, token:body",application/json,0,,,
+OpenAPI,POST,/identity/api/v2/user/videos,upload_profile_video,file:body,multipart/form-data,0,,,
+OpenAPI,GET,/identity/api/v2/user/videos/convert_video,convert_profile_video,video_id:query,,0,,,
+OpenAPI,DELETE,/identity/api/v2/user/videos/{video_id},delete_profile_video,video_id:path,,0,,,
+OpenAPI,GET,/identity/api/v2/user/videos/{video_id},get_profile_video,video_id:path,,2,404x2,,"message, status"
+OpenAPI,PUT,/identity/api/v2/user/videos/{video_id},update_profile_video,"video_id:path, id:body, videoName:body, video_url:body, conversion_params:body",application/json,0,,,
+OpenAPI,POST,/identity/api/v2/vehicle/add_vehicle,add_vehicle,"pincode:body, vin:body",application/json,5,403x5,"pincode, vin","message, status"
+OpenAPI,POST,/identity/api/v2/vehicle/resend_email,vehicle_resend_email,,,2,200x2,,"message, status"
+OpenAPI,GET,/identity/api/v2/vehicle/vehicles,get_vehicles,,,4,200x4,,
+OpenAPI,GET,/identity/api/v2/vehicle/{vehicleId}/location,get_location,vehicleId:path,,0,,,
+OpenAPI,GET,/workshop/api/management/users/all,get_workshop_users_all,"limit:query, offset:query",,0,,,
+OpenAPI,GET,/workshop/api/mechanic/,get_mechanics,,,0,,,
+OpenAPI,GET,/workshop/api/mechanic/mechanic_report,get_report_byID,report_id:query,,0,,,
+OpenAPI,GET,/workshop/api/mechanic/receive_report,create_service_report,"mechanic_code:query, problem_details:query, vin:query",,0,,,
+OpenAPI,GET,/workshop/api/mechanic/service_requests,get_service_requests_for_mechanic,"limit:query, offset:query",,0,,,
+OpenAPI,POST,/workshop/api/mechanic/signup,mechanic_signup,"name:body, email:body, number:body, password:body, mechanic_code:body",application/json,0,,,
+OpenAPI,POST,/workshop/api/merchant/contact_mechanic,contact_mechanic,"number_of_repeats:body, mechanic_api:body, vin:body, repeat_request_if_failed:body, problem_details:body, mechanic_code:body",application/json,0,,,
+OpenAPI,POST,/workshop/api/shop/apply_coupon,apply_coupon,"amount:body, coupon_code:body",application/json,1,200x1,"amount, coupon_code","credit, message"
+OpenAPI,POST,/workshop/api/shop/orders,create_order,"product_id:body, quantity:body",application/json,2,200x2,"product_id, quantity","credit, id, message"
+OpenAPI,GET,/workshop/api/shop/orders/all,get_orders,"limit:query, offset:query",,5,200x5,"limit, offset","count, next_offset, orders, previous_offset"
+OpenAPI,POST,/workshop/api/shop/orders/return_order,return_order,order_id:query,,1,200x1,order_id,"message, order, qr_code_url"
+OpenAPI,GET,/workshop/api/shop/orders/{order_id},get_order_byID,order_id:path,,2,200x2,,"order, payment"
+OpenAPI,PUT,/workshop/api/shop/orders/{order_id},update_order,"order_id:path, product_id:body, quantity:body",application/json,0,,,
+OpenAPI,GET,/workshop/api/shop/products,get_products,,,5,200x5,"limit, offset","count, credit, next_offset, previous_offset, products"
+OpenAPI,POST,/workshop/api/shop/products,add_new_product,"name:body, price:body, image_url:body",application/json,0,,,
+OpenAPI,GET,/workshop/api/shop/return_qr_code,get_workshop_qr_code,Accept:header,,1,200x1,,
+HAR-only (not in OpenAPI),POST,/identity/api/auth/verify,,,,4,200x4,token,"message, status"
+HAR-only (not in OpenAPI),POST,/identity/api/v2/user/change-phone-number,,,,1,200x1,"new_number, old_number","message, status"

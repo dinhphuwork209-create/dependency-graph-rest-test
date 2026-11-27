@@ -1,0 +1,145 @@
+{
+  "workflow": "create-post-then-read-it",
+  "mode": "executed",
+  "target_base_url": "http://localhost:8888",
+  "started_at_utc": "2026-11-22T16:36:03.422635+00:00",
+  "http_requests_sent": 4,
+  "assertion_summary": {
+    "status": "passed",
+    "checks": 9,
+    "passed": 9,
+    "failed": 0
+  },
+  "steps": [
+    {
+      "step": 1,
+      "operation_id": "create_post",
+      "method": "POST",
+      "url": "http://localhost:8888/community/api/v2/community/posts",
+      "status": 200,
+      "saved_variable_names": [
+        "post_id"
+      ],
+      "assertions": [
+        {
+          "check": "status_in",
+          "passed": true
+        },
+        {
+          "check": "json_path_exists",
+          "path": "id",
+          "passed": true
+        }
+      ],
+      "elapsed_ms": 2094.0,
+      "response_json_keys": [
+        "CreatedAt",
+        "author",
+        "authorid",
+        "comments",
+        "content",
+        "id",
+        "title"
+      ],
+      "assertions_passed": true
+    },
+    {
+      "step": 2,
+      "operation_id": "get_post",
+      "method": "GET",
+      "url": "http://localhost:8888/community/api/v2/community/posts/eELgLK8U7kkdVVRAv8BziX",
+      "status": 200,
+      "saved_variable_names": [],
+      "assertions": [
+        {
+          "check": "status_in",
+          "passed": true
+        },
+        {
+          "check": "json_path_exists",
+          "path": "id",
+          "passed": true
+        }
+      ],
+      "elapsed_ms": 2094.0,
+      "response_json_keys": [
+        "CreatedAt",
+        "author",
+        "authorid",
+        "comments",
+        "content",
+        "id",
+        "title"
+      ],
+      "assertions_passed": true
+    },
+    {
+      "step": 3,
+      "operation_id": "post_comment",
+      "method": "POST",
+      "url": "http://localhost:8888/community/api/v2/community/posts/eELgLK8U7kkdVVRAv8BziX/comment",
+      "status": 200,
+      "saved_variable_names": [],
+      "assertions": [
+        {
+          "check": "status_in",
+          "passed": true
+        },
+        {
+          "check": "json_path_exists",
+          "path": "comments",
+          "passed": true
+        }
+      ],
+      "elapsed_ms": 2094.0,
+      "response_json_keys": [
+        "CreatedAt",
+        "author",
+        "authorid",
+        "comments",
+        "content",
+        "id",
+        "title"
+      ],
+      "assertions_passed": true
+    },
+    {
+      "step": 4,
+      "operation_id": "get_post",
+      "method": "GET",
+      "url": "http://localhost:8888/community/api/v2/community/posts/eELgLK8U7kkdVVRAv8BziX",
+      "status": 200,
+      "saved_variable_names": [],
+      "assertions": [
+        {
+          "check": "status_in",
+          "passed": true
+        },
+        {
+          "check": "json_path_exists",
+          "path": "comments",
+          "passed": true
+        },
+        {
+          "check": "json_contains",
+          "passed": true
+        }
+      ],
+      "elapsed_ms": 2063.0,
+      "response_json_keys": [
+        "CreatedAt",
+        "author",
+        "authorid",
+        "comments",
+        "content",
+        "id",
+        "title"
+      ],
+      "assertions_passed": true
+    }
+  ],
+  "notes": [
+    "Report omits request bodies, authorization values and response bodies.",
+    "Only localhost and loopback targets are allowed."
+  ]
+}

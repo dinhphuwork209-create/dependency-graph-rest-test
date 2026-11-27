@@ -1,0 +1,2203 @@
+{
+  "plan_version": 1,
+  "template_only": true,
+  "http_requests_sent": 0,
+  "base_url": "http://localhost:8888",
+  "counts": {
+    "operations": 46,
+    "operations_with_body": 24,
+    "har_only_without_schema": 2
+  },
+  "instructions": [
+    "Replace {{...}} placeholders with approved test values before sending requests.",
+    "Candidate graph bindings require review; they are not automatically applied.",
+    "For multipart/form-data, let the HTTP client add the boundary header.",
+    "HAR-only operations have no inferred body or response schema."
+  ],
+  "requests": [
+    {
+      "operation_id": "create_post",
+      "method": "POST",
+      "path_template": "/community/api/v2/community/posts",
+      "url_template": "http://localhost:8888/community/api/v2/community/posts",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [
+        "content",
+        "title"
+      ],
+      "body_template": {
+        "content": "{{input.body.content}}",
+        "title": "{{input.body.title}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 1,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "get_recent_posts",
+      "method": "GET",
+      "path_template": "/community/api/v2/community/posts/recent",
+      "url_template": "http://localhost:8888/community/api/v2/community/posts/recent",
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          },
+          "value_template": "{{input.query.limit}}"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          },
+          "value_template": "{{input.query.offset}}"
+        }
+      ],
+      "query_template": {
+        "limit": "{{input.query.limit}}",
+        "offset": "{{input.query.offset}}"
+      },
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 4,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "get_post",
+      "method": "GET",
+      "path_template": "/community/api/v2/community/posts/{{input.path.postId}}",
+      "url_template": "http://localhost:8888/community/api/v2/community/posts/{{input.path.postId}}",
+      "parameters": [
+        {
+          "name": "postId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "value_template": "{{input.path.postId}}"
+        }
+      ],
+      "query_template": {},
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [
+        {
+          "source_operation": "create_post",
+          "source_field_candidate": "id",
+          "target_field": "postId",
+          "target_locations": [
+            "path.postId"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "get_recent_posts",
+          "source_field_candidate": "id",
+          "target_field": "postId",
+          "target_locations": [
+            "path.postId"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        }
+      ],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 2,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "post_comment",
+      "method": "POST",
+      "path_template": "/community/api/v2/community/posts/{{input.path.postId}}/comment",
+      "url_template": "http://localhost:8888/community/api/v2/community/posts/{{input.path.postId}}/comment",
+      "parameters": [
+        {
+          "name": "postId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "value_template": "{{input.path.postId}}"
+        }
+      ],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [
+        "content"
+      ],
+      "body_template": {
+        "content": "{{input.body.content}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [
+        {
+          "source_operation": "create_post",
+          "source_field_candidate": "id",
+          "target_field": "postId",
+          "target_locations": [
+            "path.postId"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "get_recent_posts",
+          "source_field_candidate": "id",
+          "target_field": "postId",
+          "target_locations": [
+            "path.postId"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        }
+      ],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 2,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "add_new_coupon",
+      "method": "POST",
+      "path_template": "/community/api/v2/coupon/new-coupon",
+      "url_template": "http://localhost:8888/community/api/v2/coupon/new-coupon",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [
+        "coupon_code",
+        "amount"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "coupon_code": "{{input.body.coupon_code}}",
+        "amount": "{{input.body.amount}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "validate_coupon",
+      "method": "POST",
+      "path_template": "/community/api/v2/coupon/validate-coupon",
+      "url_template": "http://localhost:8888/community/api/v2/coupon/validate-coupon",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": true,
+      "body_required_fields": [
+        "coupon_code"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "coupon_code": "{{input.body.coupon_code}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 3,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "forgot_password",
+      "method": "POST",
+      "path_template": "/identity/api/auth/forget-password",
+      "url_template": "http://localhost:8888/identity/api/auth/forget-password",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [
+        "email"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "email": "{{input.body.email}}"
+      },
+      "auth": {
+        "required_by_spec": false,
+        "security_requirements": [],
+        "authorization_value": null
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "login",
+      "method": "POST",
+      "path_template": "/identity/api/auth/login",
+      "url_template": "http://localhost:8888/identity/api/auth/login",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [
+        "email",
+        "password"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "email": "{{input.body.email}}",
+        "password": "{{input.body.password}}"
+      },
+      "auth": {
+        "required_by_spec": false,
+        "security_requirements": [],
+        "authorization_value": null
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 1,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "signup",
+      "method": "POST",
+      "path_template": "/identity/api/auth/signup",
+      "url_template": "http://localhost:8888/identity/api/auth/signup",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [
+        "email",
+        "name",
+        "number",
+        "password"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "email": "{{input.body.email}}",
+        "name": "{{input.body.name}}",
+        "number": "{{input.body.number}}",
+        "password": "{{input.body.password}}"
+      },
+      "auth": {
+        "required_by_spec": false,
+        "security_requirements": [],
+        "authorization_value": null
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "login_with_token_v2_7",
+      "method": "POST",
+      "path_template": "/identity/api/auth/v2.7/user/login-with-token",
+      "url_template": "http://localhost:8888/identity/api/auth/v2.7/user/login-with-token",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": true,
+      "body_required_fields": [
+        "email",
+        "token"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "email": "{{input.body.email}}",
+        "token": "{{input.body.token}}"
+      },
+      "auth": {
+        "required_by_spec": false,
+        "security_requirements": [],
+        "authorization_value": null
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "check_otp_v2",
+      "method": "POST",
+      "path_template": "/identity/api/auth/v2/check-otp",
+      "url_template": "http://localhost:8888/identity/api/auth/v2/check-otp",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": true,
+      "body_required_fields": [
+        "otp",
+        "password",
+        "email"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "otp": "{{input.body.otp}}",
+        "password": "{{input.body.password}}",
+        "email": "{{input.body.email}}"
+      },
+      "auth": {
+        "required_by_spec": false,
+        "security_requirements": [],
+        "authorization_value": null
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "check_otp_v3",
+      "method": "POST",
+      "path_template": "/identity/api/auth/v3/check-otp",
+      "url_template": "http://localhost:8888/identity/api/auth/v3/check-otp",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [
+        "otp",
+        "password",
+        "email"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "otp": "{{input.body.otp}}",
+        "password": "{{input.body.password}}",
+        "email": "{{input.body.email}}"
+      },
+      "auth": {
+        "required_by_spec": false,
+        "security_requirements": [],
+        "authorization_value": null
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "login_with_token",
+      "method": "POST",
+      "path_template": "/identity/api/auth/v4.0/user/login-with-token",
+      "url_template": "http://localhost:8888/identity/api/auth/v4.0/user/login-with-token",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": true,
+      "body_required_fields": [
+        "email",
+        "token"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "email": "{{input.body.email}}",
+        "token": "{{input.body.token}}"
+      },
+      "auth": {
+        "required_by_spec": false,
+        "security_requirements": [],
+        "authorization_value": null
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "har_only_post_45",
+      "method": "POST",
+      "path_template": "/identity/api/auth/verify",
+      "url_template": "http://localhost:8888/identity/api/auth/verify",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {},
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": false,
+        "security_requirements": [],
+        "authorization_value": null
+      },
+      "candidate_value_sources": [],
+      "schema_status": "unknown_from_inventory_only",
+      "observed_har_request_count": 4,
+      "observed_fields_without_schema": [
+        "token"
+      ]
+    },
+    {
+      "operation_id": "admin_delete_profile_video",
+      "method": "DELETE",
+      "path_template": "/identity/api/v2/admin/videos/{{input.path.video_id}}",
+      "url_template": "http://localhost:8888/identity/api/v2/admin/videos/{{input.path.video_id}}",
+      "parameters": [
+        {
+          "name": "video_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "value_template": "{{input.path.video_id}}"
+        }
+      ],
+      "query_template": {},
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [
+        {
+          "source_operation": "get_dashboard",
+          "source_field_candidate": "video_id",
+          "target_field": "video_id",
+          "target_locations": [
+            "path.video_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "upload_profile_video",
+          "source_field_candidate": "id",
+          "target_field": "video_id",
+          "target_locations": [
+            "path.video_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        }
+      ],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "change_email",
+      "method": "POST",
+      "path_template": "/identity/api/v2/user/change-email",
+      "url_template": "http://localhost:8888/identity/api/v2/user/change-email",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [
+        "new_email",
+        "old_email"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "new_email": "{{input.body.new_email}}",
+        "old_email": "{{input.body.old_email}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 1,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "har_only_post_46",
+      "method": "POST",
+      "path_template": "/identity/api/v2/user/change-phone-number",
+      "url_template": "http://localhost:8888/identity/api/v2/user/change-phone-number",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {},
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": false,
+        "security_requirements": [],
+        "authorization_value": null
+      },
+      "candidate_value_sources": [],
+      "schema_status": "unknown_from_inventory_only",
+      "observed_har_request_count": 1,
+      "observed_fields_without_schema": [
+        "new_number",
+        "old_number"
+      ]
+    },
+    {
+      "operation_id": "get_dashboard",
+      "method": "GET",
+      "path_template": "/identity/api/v2/user/dashboard",
+      "url_template": "http://localhost:8888/identity/api/v2/user/dashboard",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 5,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "update_profile_pic",
+      "method": "POST",
+      "path_template": "/identity/api/v2/user/pictures",
+      "url_template": "http://localhost:8888/identity/api/v2/user/pictures",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "multipart/form-data (client adds boundary)",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "multipart/form-data"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [
+        "file"
+      ],
+      "body_template": {
+        "file": "{{file.body.file}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "reset_password",
+      "method": "POST",
+      "path_template": "/identity/api/v2/user/reset-password",
+      "url_template": "http://localhost:8888/identity/api/v2/user/reset-password",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [
+        "email",
+        "password"
+      ],
+      "body_template": {
+        "email": "{{input.body.email}}",
+        "password": "{{input.body.password}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "verify_email_token",
+      "method": "POST",
+      "path_template": "/identity/api/v2/user/verify-email-token",
+      "url_template": "http://localhost:8888/identity/api/v2/user/verify-email-token",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [
+        "old_email",
+        "new_email",
+        "token"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "old_email": "{{input.body.old_email}}",
+        "new_email": "{{input.body.new_email}}",
+        "token": "{{input.body.token}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "upload_profile_video",
+      "method": "POST",
+      "path_template": "/identity/api/v2/user/videos",
+      "url_template": "http://localhost:8888/identity/api/v2/user/videos",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "multipart/form-data (client adds boundary)",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "multipart/form-data"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [
+        "file"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "file": "{{file.body.file}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "convert_profile_video",
+      "method": "GET",
+      "path_template": "/identity/api/v2/user/videos/convert_video",
+      "url_template": "http://localhost:8888/identity/api/v2/user/videos/convert_video",
+      "parameters": [
+        {
+          "name": "video_id",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "value_template": "{{input.query.video_id}}"
+        }
+      ],
+      "query_template": {
+        "video_id": "{{input.query.video_id}}"
+      },
+      "headers_template": {},
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [
+        {
+          "source_operation": "get_dashboard",
+          "source_field_candidate": "video_id",
+          "target_field": "video_id",
+          "target_locations": [
+            "query.video_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "upload_profile_video",
+          "source_field_candidate": "id",
+          "target_field": "video_id",
+          "target_locations": [
+            "query.video_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        }
+      ],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "delete_profile_video",
+      "method": "DELETE",
+      "path_template": "/identity/api/v2/user/videos/{{input.path.video_id}}",
+      "url_template": "http://localhost:8888/identity/api/v2/user/videos/{{input.path.video_id}}",
+      "parameters": [
+        {
+          "name": "video_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "value_template": "{{input.path.video_id}}"
+        }
+      ],
+      "query_template": {},
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [
+        {
+          "source_operation": "get_dashboard",
+          "source_field_candidate": "video_id",
+          "target_field": "video_id",
+          "target_locations": [
+            "path.video_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "upload_profile_video",
+          "source_field_candidate": "id",
+          "target_field": "video_id",
+          "target_locations": [
+            "path.video_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        }
+      ],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "get_profile_video",
+      "method": "GET",
+      "path_template": "/identity/api/v2/user/videos/{{input.path.video_id}}",
+      "url_template": "http://localhost:8888/identity/api/v2/user/videos/{{input.path.video_id}}",
+      "parameters": [
+        {
+          "name": "video_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "value_template": "{{input.path.video_id}}"
+        }
+      ],
+      "query_template": {},
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [
+        {
+          "source_operation": "get_dashboard",
+          "source_field_candidate": "video_id",
+          "target_field": "video_id",
+          "target_locations": [
+            "path.video_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "upload_profile_video",
+          "source_field_candidate": "id",
+          "target_field": "video_id",
+          "target_locations": [
+            "path.video_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        }
+      ],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 2,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "update_profile_video",
+      "method": "PUT",
+      "path_template": "/identity/api/v2/user/videos/{{input.path.video_id}}",
+      "url_template": "http://localhost:8888/identity/api/v2/user/videos/{{input.path.video_id}}",
+      "parameters": [
+        {
+          "name": "video_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "value_template": "{{input.path.video_id}}"
+        }
+      ],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": true,
+      "body_required_fields": [],
+      "body_optional_fields": [
+        "id",
+        "videoName",
+        "video_url",
+        "conversion_params"
+      ],
+      "body_template": {
+        "id": "{{input.body.id}}",
+        "videoName": "{{input.body.videoName}}",
+        "video_url": "{{input.body.video_url}}",
+        "conversion_params": "{{input.body.conversion_params}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [
+        {
+          "source_operation": "get_dashboard",
+          "source_field_candidate": "video_id",
+          "target_field": "video_id",
+          "target_locations": [
+            "path.video_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "upload_profile_video",
+          "source_field_candidate": "id",
+          "target_field": "video_id",
+          "target_locations": [
+            "path.video_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        }
+      ],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "add_vehicle",
+      "method": "POST",
+      "path_template": "/identity/api/v2/vehicle/add_vehicle",
+      "url_template": "http://localhost:8888/identity/api/v2/vehicle/add_vehicle",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [
+        "pincode",
+        "vin"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "pincode": "{{input.body.pincode}}",
+        "vin": "{{input.body.vin}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 5,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "vehicle_resend_email",
+      "method": "POST",
+      "path_template": "/identity/api/v2/vehicle/resend_email",
+      "url_template": "http://localhost:8888/identity/api/v2/vehicle/resend_email",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 2,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "get_vehicles",
+      "method": "GET",
+      "path_template": "/identity/api/v2/vehicle/vehicles",
+      "url_template": "http://localhost:8888/identity/api/v2/vehicle/vehicles",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 4,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "get_location",
+      "method": "GET",
+      "path_template": "/identity/api/v2/vehicle/{{input.path.vehicleId}}/location",
+      "url_template": "http://localhost:8888/identity/api/v2/vehicle/{{input.path.vehicleId}}/location",
+      "parameters": [
+        {
+          "name": "vehicleId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "value_template": "{{input.path.vehicleId}}"
+        }
+      ],
+      "query_template": {},
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [
+        {
+          "source_operation": "create_post",
+          "source_field_candidate": "author.vehicleid",
+          "target_field": "vehicleId",
+          "target_locations": [
+            "path.vehicleId"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "get_post",
+          "source_field_candidate": "author.vehicleid",
+          "target_field": "vehicleId",
+          "target_locations": [
+            "path.vehicleId"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "get_recent_posts",
+          "source_field_candidate": "author.vehicleid",
+          "target_field": "vehicleId",
+          "target_locations": [
+            "path.vehicleId"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "get_vehicles",
+          "source_field_candidate": "uuid",
+          "target_field": "vehicleId",
+          "target_locations": [
+            "path.vehicleId"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "post_comment",
+          "source_field_candidate": "author.vehicleid",
+          "target_field": "vehicleId",
+          "target_locations": [
+            "path.vehicleId"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        }
+      ],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "get_workshop_users_all",
+      "method": "GET",
+      "path_template": "/workshop/api/management/users/all",
+      "url_template": "http://localhost:8888/workshop/api/management/users/all",
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          },
+          "value_template": "{{input.query.limit}}"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          },
+          "value_template": "{{input.query.offset}}"
+        }
+      ],
+      "query_template": {
+        "limit": "{{input.query.limit}}",
+        "offset": "{{input.query.offset}}"
+      },
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "get_mechanics",
+      "method": "GET",
+      "path_template": "/workshop/api/mechanic/",
+      "url_template": "http://localhost:8888/workshop/api/mechanic/",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "get_report_byID",
+      "method": "GET",
+      "path_template": "/workshop/api/mechanic/mechanic_report",
+      "url_template": "http://localhost:8888/workshop/api/mechanic/mechanic_report",
+      "parameters": [
+        {
+          "name": "report_id",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "value_template": "{{input.query.report_id}}"
+        }
+      ],
+      "query_template": {
+        "report_id": "{{input.query.report_id}}"
+      },
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "create_service_report",
+      "method": "GET",
+      "path_template": "/workshop/api/mechanic/receive_report",
+      "url_template": "http://localhost:8888/workshop/api/mechanic/receive_report",
+      "parameters": [
+        {
+          "name": "mechanic_code",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "value_template": "{{input.query.mechanic_code}}"
+        },
+        {
+          "name": "problem_details",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "value_template": "{{input.query.problem_details}}"
+        },
+        {
+          "name": "vin",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "value_template": "{{input.query.vin}}"
+        }
+      ],
+      "query_template": {
+        "mechanic_code": "{{input.query.mechanic_code}}",
+        "problem_details": "{{input.query.problem_details}}",
+        "vin": "{{input.query.vin}}"
+      },
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": false,
+        "security_requirements": [],
+        "authorization_value": null
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "get_service_requests_for_mechanic",
+      "method": "GET",
+      "path_template": "/workshop/api/mechanic/service_requests",
+      "url_template": "http://localhost:8888/workshop/api/mechanic/service_requests",
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "value_template": "{{input.query.limit}}"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "value_template": "{{input.query.offset}}"
+        }
+      ],
+      "query_template": {
+        "limit": "{{input.query.limit}}",
+        "offset": "{{input.query.offset}}"
+      },
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "mechanic_signup",
+      "method": "POST",
+      "path_template": "/workshop/api/mechanic/signup",
+      "url_template": "http://localhost:8888/workshop/api/mechanic/signup",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": true,
+      "body_required_fields": [
+        "name",
+        "email",
+        "number",
+        "password",
+        "mechanic_code"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "name": "{{input.body.name}}",
+        "email": "{{input.body.email}}",
+        "number": "{{input.body.number}}",
+        "password": "{{input.body.password}}",
+        "mechanic_code": "{{input.body.mechanic_code}}"
+      },
+      "auth": {
+        "required_by_spec": false,
+        "security_requirements": [],
+        "authorization_value": null
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "contact_mechanic",
+      "method": "POST",
+      "path_template": "/workshop/api/merchant/contact_mechanic",
+      "url_template": "http://localhost:8888/workshop/api/merchant/contact_mechanic",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [
+        "number_of_repeats",
+        "mechanic_api",
+        "vin",
+        "repeat_request_if_failed",
+        "problem_details",
+        "mechanic_code"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "number_of_repeats": "{{input.body.number_of_repeats}}",
+        "mechanic_api": "{{input.body.mechanic_api}}",
+        "vin": "{{input.body.vin}}",
+        "repeat_request_if_failed": "{{input.body.repeat_request_if_failed}}",
+        "problem_details": "{{input.body.problem_details}}",
+        "mechanic_code": "{{input.body.mechanic_code}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "apply_coupon",
+      "method": "POST",
+      "path_template": "/workshop/api/shop/apply_coupon",
+      "url_template": "http://localhost:8888/workshop/api/shop/apply_coupon",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": false,
+      "body_required_fields": [
+        "amount",
+        "coupon_code"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "amount": "{{input.body.amount}}",
+        "coupon_code": "{{input.body.coupon_code}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 1,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "create_order",
+      "method": "POST",
+      "path_template": "/workshop/api/shop/orders",
+      "url_template": "http://localhost:8888/workshop/api/shop/orders",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": true,
+      "body_required_fields": [
+        "product_id",
+        "quantity"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "product_id": "{{input.body.product_id}}",
+        "quantity": "{{input.body.quantity}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [
+        {
+          "source_operation": "add_new_product",
+          "source_field_candidate": "id",
+          "target_field": "product_id",
+          "target_locations": [
+            "body.product_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "get_order_byID",
+          "source_field_candidate": "orders.product.id",
+          "target_field": "product_id",
+          "target_locations": [
+            "body.product_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "get_orders",
+          "source_field_candidate": "orders.product.id",
+          "target_field": "product_id",
+          "target_locations": [
+            "body.product_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "get_products",
+          "source_field_candidate": "products.id",
+          "target_field": "product_id",
+          "target_locations": [
+            "body.product_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "return_order",
+          "source_field_candidate": "order.product.id",
+          "target_field": "product_id",
+          "target_locations": [
+            "body.product_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        }
+      ],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 2,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "get_orders",
+      "method": "GET",
+      "path_template": "/workshop/api/shop/orders/all",
+      "url_template": "http://localhost:8888/workshop/api/shop/orders/all",
+      "parameters": [
+        {
+          "name": "limit",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "value_template": "{{input.query.limit}}"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "value_template": "{{input.query.offset}}"
+        }
+      ],
+      "query_template": {
+        "limit": "{{input.query.limit}}",
+        "offset": "{{input.query.offset}}"
+      },
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 5,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "return_order",
+      "method": "POST",
+      "path_template": "/workshop/api/shop/orders/return_order",
+      "url_template": "http://localhost:8888/workshop/api/shop/orders/return_order",
+      "parameters": [
+        {
+          "name": "order_id",
+          "in": "query",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "value_template": "{{input.query.order_id}}"
+        }
+      ],
+      "query_template": {
+        "order_id": "{{input.query.order_id}}"
+      },
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [
+        {
+          "source_operation": "create_order",
+          "source_field_candidate": "id",
+          "target_field": "order_id",
+          "target_locations": [
+            "query.order_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "get_orders",
+          "source_field_candidate": "orders.id",
+          "target_field": "order_id",
+          "target_locations": [
+            "query.order_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        }
+      ],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 1,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "get_order_byID",
+      "method": "GET",
+      "path_template": "/workshop/api/shop/orders/{{input.path.order_id}}",
+      "url_template": "http://localhost:8888/workshop/api/shop/orders/{{input.path.order_id}}",
+      "parameters": [
+        {
+          "name": "order_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "value_template": "{{input.path.order_id}}"
+        }
+      ],
+      "query_template": {},
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [
+        {
+          "source_operation": "create_order",
+          "source_field_candidate": "id",
+          "target_field": "order_id",
+          "target_locations": [
+            "path.order_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "get_orders",
+          "source_field_candidate": "orders.id",
+          "target_field": "order_id",
+          "target_locations": [
+            "path.order_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        }
+      ],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 2,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "update_order",
+      "method": "PUT",
+      "path_template": "/workshop/api/shop/orders/{{input.path.order_id}}",
+      "url_template": "http://localhost:8888/workshop/api/shop/orders/{{input.path.order_id}}",
+      "parameters": [
+        {
+          "name": "order_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          },
+          "value_template": "{{input.path.order_id}}"
+        }
+      ],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": true,
+      "body_required_fields": [
+        "product_id",
+        "quantity"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "product_id": "{{input.body.product_id}}",
+        "quantity": "{{input.body.quantity}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [
+        {
+          "source_operation": "add_new_product",
+          "source_field_candidate": "id",
+          "target_field": "product_id",
+          "target_locations": [
+            "body.product_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "create_order",
+          "source_field_candidate": "id",
+          "target_field": "order_id",
+          "target_locations": [
+            "path.order_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "get_order_byID",
+          "source_field_candidate": "orders.product.id",
+          "target_field": "product_id",
+          "target_locations": [
+            "body.product_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "get_orders",
+          "source_field_candidate": "orders.id",
+          "target_field": "order_id",
+          "target_locations": [
+            "path.order_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "get_orders",
+          "source_field_candidate": "orders.product.id",
+          "target_field": "product_id",
+          "target_locations": [
+            "body.product_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "get_products",
+          "source_field_candidate": "products.id",
+          "target_field": "product_id",
+          "target_locations": [
+            "body.product_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        },
+        {
+          "source_operation": "return_order",
+          "source_field_candidate": "order.product.id",
+          "target_field": "product_id",
+          "target_locations": [
+            "body.product_id"
+          ],
+          "confidence": "candidate",
+          "review_before_use": true,
+          "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
+        }
+      ],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "get_products",
+      "method": "GET",
+      "path_template": "/workshop/api/shop/products",
+      "url_template": "http://localhost:8888/workshop/api/shop/products",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Accept": "application/json"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 5,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "add_new_product",
+      "method": "POST",
+      "path_template": "/workshop/api/shop/products",
+      "url_template": "http://localhost:8888/workshop/api/shop/products",
+      "parameters": [],
+      "query_template": {},
+      "headers_template": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body_content_types": [
+        "application/json"
+      ],
+      "request_body_required": true,
+      "body_required_fields": [
+        "name",
+        "price",
+        "image_url"
+      ],
+      "body_optional_fields": [],
+      "body_template": {
+        "name": "{{input.body.name}}",
+        "price": "{{input.body.price}}",
+        "image_url": "{{input.body.image_url}}"
+      },
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 0,
+      "observed_fields_without_schema": []
+    },
+    {
+      "operation_id": "get_workshop_qr_code",
+      "method": "GET",
+      "path_template": "/workshop/api/shop/return_qr_code",
+      "url_template": "http://localhost:8888/workshop/api/shop/return_qr_code",
+      "parameters": [
+        {
+          "name": "Accept",
+          "in": "header",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "value_template": "{{input.header.Accept}}"
+        }
+      ],
+      "query_template": {},
+      "headers_template": {
+        "Accept": "{{input.header.Accept}}"
+      },
+      "body_content_types": [],
+      "request_body_required": false,
+      "body_required_fields": [],
+      "body_optional_fields": [],
+      "body_template": null,
+      "auth": {
+        "required_by_spec": true,
+        "security_requirements": [
+          {}
+        ],
+        "authorization_value": "{{auth.authorization}}"
+      },
+      "candidate_value_sources": [],
+      "schema_status": "from_openapi",
+      "observed_har_request_count": 1,
+      "observed_fields_without_schema": []
+    }
+  ]
+}

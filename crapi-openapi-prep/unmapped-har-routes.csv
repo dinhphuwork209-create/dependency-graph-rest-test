@@ -1,0 +1,3 @@
+﻿method,path,har_requests,har_statuses
+POST,/identity/api/auth/verify,4,200x4
+POST,/identity/api/v2/user/change-phone-number,1,200x1

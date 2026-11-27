@@ -1,0 +1,45 @@
+{
+  "workflow": "create-post-then-read-it",
+  "mode": "preview_only",
+  "target_base_url": "http://localhost:8888",
+  "started_at_utc": "2026-11-22T16:31:03.880823+00:00",
+  "http_requests_sent": 0,
+  "steps": [
+    {
+      "step": 1,
+      "operation_id": "create_post",
+      "method": "POST",
+      "url": "http://localhost:8888/community/api/v2/community/posts",
+      "status": "preview_only",
+      "saved_variable_names": []
+    },
+    {
+      "step": 2,
+      "operation_id": "get_post",
+      "method": "GET",
+      "url": "http://localhost:8888/community/api/v2/community/posts/{{var.post_id}}",
+      "status": "preview_only",
+      "saved_variable_names": []
+    },
+    {
+      "step": 3,
+      "operation_id": "post_comment",
+      "method": "POST",
+      "url": "http://localhost:8888/community/api/v2/community/posts/{{var.post_id}}/comment",
+      "status": "preview_only",
+      "saved_variable_names": []
+    },
+    {
+      "step": 4,
+      "operation_id": "get_post",
+      "method": "GET",
+      "url": "http://localhost:8888/community/api/v2/community/posts/{{var.post_id}}",
+      "status": "preview_only",
+      "saved_variable_names": []
+    }
+  ],
+  "notes": [
+    "Report omits request bodies, authorization values and response bodies.",
+    "Only localhost and loopback targets are allowed."
+  ]
+}
