@@ -4,9 +4,9 @@
   "http_requests_sent": 0,
   "base_url": "http://localhost:8888",
   "counts": {
-    "operations": 61,
+    "operations": 48,
     "operations_with_body": 24,
-    "har_only_without_schema": 17
+    "har_only_without_schema": 4
   },
   "instructions": [
     "Replace {{...}} placeholders with approved test values before sending requests.",
@@ -16,53 +16,7 @@
   ],
   "requests": [
     {
-      "operation_id": "har_only_get_45",
-      "method": "GET",
-      "path_template": "/%F0%9F%91%A4",
-      "url_template": "http://localhost:8888/%F0%9F%91%A4",
-      "parameters": [],
-      "query_template": {},
-      "headers_template": {},
-      "body_content_types": [],
-      "request_body_required": false,
-      "body_required_fields": [],
-      "body_optional_fields": [],
-      "body_template": null,
-      "auth": {
-        "required_by_spec": false,
-        "security_requirements": [],
-        "authorization_value": null
-      },
-      "candidate_value_sources": [],
-      "schema_status": "unknown_from_inventory_only",
-      "observed_har_request_count": 3,
-      "observed_fields_without_schema": []
-    },
-    {
-      "operation_id": "har_only_get_46",
-      "method": "GET",
-      "path_template": "/%F0%9F%A4%96",
-      "url_template": "http://localhost:8888/%F0%9F%A4%96",
-      "parameters": [],
-      "query_template": {},
-      "headers_template": {},
-      "body_content_types": [],
-      "request_body_required": false,
-      "body_required_fields": [],
-      "body_optional_fields": [],
-      "body_template": null,
-      "auth": {
-        "required_by_spec": false,
-        "security_requirements": [],
-        "authorization_value": null
-      },
-      "candidate_value_sources": [],
-      "schema_status": "unknown_from_inventory_only",
-      "observed_har_request_count": 8,
-      "observed_fields_without_schema": []
-    },
-    {
-      "operation_id": "har_only_post_59",
+      "operation_id": "har_only_post_46",
       "method": "POST",
       "path_template": "/chatbot/genai/reset",
       "url_template": "http://localhost:8888/chatbot/genai/reset",
@@ -74,6 +28,7 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [],
       "auth": {
         "required_by_spec": false,
         "security_requirements": [],
@@ -85,7 +40,7 @@
       "observed_fields_without_schema": []
     },
     {
-      "operation_id": "har_only_get_47",
+      "operation_id": "har_only_get_45",
       "method": "GET",
       "path_template": "/chatbot/genai/state",
       "url_template": "http://localhost:8888/chatbot/genai/state",
@@ -97,6 +52,7 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [],
       "auth": {
         "required_by_spec": false,
         "security_requirements": [],
@@ -131,6 +87,9 @@
         "content": "{{input.body.content}}",
         "title": "{{input.body.title}}"
       },
+      "expected_response_statuses": [
+        "200"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -156,7 +115,8 @@
           "in": "query",
           "required": false,
           "schema": {
-            "type": "integer"
+            "type": "integer",
+            "example": "30"
           },
           "value_template": "{{input.query.limit}}"
         },
@@ -165,7 +125,8 @@
           "in": "query",
           "required": false,
           "schema": {
-            "type": "integer"
+            "type": "integer",
+            "example": "0"
           },
           "value_template": "{{input.query.offset}}"
         }
@@ -182,6 +143,9 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -207,7 +171,8 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "tiSTSUzh4BwtvYSLWPsqu9"
           },
           "value_template": "{{input.path.postId}}"
         }
@@ -221,6 +186,9 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -269,7 +237,8 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "tiSTSUzh4BwtvYSLWPsqu9"
           },
           "value_template": "{{input.path.postId}}"
         }
@@ -290,6 +259,9 @@
       "body_template": {
         "content": "{{input.body.content}}"
       },
+      "expected_response_statuses": [
+        "200"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -313,9 +285,11 @@
         },
         {
           "source_operation": "get_post",
-          "source_field_candidate": "",
-          "target_field": "",
-          "target_locations": [],
+          "source_field_candidate": "id",
+          "target_field": "postId",
+          "target_locations": [
+            "path.postId"
+          ],
           "confidence": "har_observed_candidate",
           "review_before_use": true,
           "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
@@ -360,6 +334,11 @@
         "coupon_code": "{{input.body.coupon_code}}",
         "amount": "{{input.body.amount}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "400",
+        "500"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -396,6 +375,11 @@
       "body_template": {
         "coupon_code": "{{input.body.coupon_code}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "400",
+        "500"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -432,6 +416,10 @@
       "body_template": {
         "email": "{{input.body.email}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "404"
+      ],
       "auth": {
         "required_by_spec": false,
         "security_requirements": [],
@@ -466,6 +454,10 @@
         "email": "{{input.body.email}}",
         "password": "{{input.body.password}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "500"
+      ],
       "auth": {
         "required_by_spec": false,
         "security_requirements": [],
@@ -504,6 +496,11 @@
         "number": "{{input.body.number}}",
         "password": "{{input.body.password}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "403",
+        "500"
+      ],
       "auth": {
         "required_by_spec": false,
         "security_requirements": [],
@@ -537,6 +534,9 @@
         "email": "{{input.body.email}}",
         "token": "{{input.body.token}}"
       },
+      "expected_response_statuses": [
+        "200"
+      ],
       "auth": {
         "required_by_spec": false,
         "security_requirements": [],
@@ -572,6 +572,10 @@
         "password": "{{input.body.password}}",
         "email": "{{input.body.email}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "500"
+      ],
       "auth": {
         "required_by_spec": false,
         "security_requirements": [],
@@ -608,6 +612,11 @@
         "password": "{{input.body.password}}",
         "email": "{{input.body.email}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "500",
+        "503"
+      ],
       "auth": {
         "required_by_spec": false,
         "security_requirements": [],
@@ -641,6 +650,10 @@
         "email": "{{input.body.email}}",
         "token": "{{input.body.token}}"
       },
+      "expected_response_statuses": [
+        "400",
+        "403"
+      ],
       "auth": {
         "required_by_spec": false,
         "security_requirements": [],
@@ -652,7 +665,7 @@
       "observed_fields_without_schema": []
     },
     {
-      "operation_id": "har_only_post_60",
+      "operation_id": "har_only_post_47",
       "method": "POST",
       "path_template": "/identity/api/auth/verify",
       "url_template": "http://localhost:8888/identity/api/auth/verify",
@@ -664,6 +677,7 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [],
       "auth": {
         "required_by_spec": false,
         "security_requirements": [],
@@ -702,6 +716,11 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200",
+        "403",
+        "404"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -763,6 +782,9 @@
         "new_email": "{{input.body.new_email}}",
         "old_email": "{{input.body.old_email}}"
       },
+      "expected_response_statuses": [
+        "200"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -778,7 +800,7 @@
       "observed_fields_without_schema": []
     },
     {
-      "operation_id": "har_only_post_61",
+      "operation_id": "har_only_post_48",
       "method": "POST",
       "path_template": "/identity/api/v2/user/change-phone-number",
       "url_template": "http://localhost:8888/identity/api/v2/user/change-phone-number",
@@ -790,6 +812,7 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [],
       "auth": {
         "required_by_spec": false,
         "security_requirements": [],
@@ -818,6 +841,10 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200",
+        "404"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -854,6 +881,10 @@
       "body_template": {
         "file": "{{file.body.file}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "500"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -892,6 +923,10 @@
         "email": "{{input.body.email}}",
         "password": "{{input.body.password}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "500"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -932,6 +967,9 @@
         "new_email": "{{input.body.new_email}}",
         "token": "{{input.body.token}}"
       },
+      "expected_response_statuses": [
+        "200"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -968,6 +1006,10 @@
       "body_template": {
         "file": "{{file.body.file}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "500"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -1008,6 +1050,9 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -1071,6 +1116,11 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200",
+        "403",
+        "404"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -1134,6 +1184,10 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200",
+        "204"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -1151,7 +1205,7 @@
           "target_locations": [
             "path.video_id"
           ],
-          "confidence": "candidate",
+          "confidence": "har_observed_candidate",
           "review_before_use": true,
           "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
         },
@@ -1210,6 +1264,10 @@
         "video_url": "{{input.body.video_url}}",
         "conversion_params": "{{input.body.conversion_params}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "204"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -1271,6 +1329,10 @@
         "pincode": "{{input.body.pincode}}",
         "vin": "{{input.body.vin}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "403"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -1300,6 +1362,10 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200",
+        "500"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -1329,6 +1395,10 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200",
+        "500"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -1355,7 +1425,8 @@
           "required": true,
           "schema": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "example": "1929186d-8b67-4163-a208-de52a41f7301"
           },
           "value_template": "{{input.path.vehicleId}}"
         }
@@ -1369,6 +1440,10 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200",
+        "404"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -1440,259 +1515,6 @@
       "observed_fields_without_schema": []
     },
     {
-      "operation_id": "har_only_get_48",
-      "method": "GET",
-      "path_template": "/images/favicon.ico",
-      "url_template": "http://localhost:8888/images/favicon.ico",
-      "parameters": [],
-      "query_template": {},
-      "headers_template": {},
-      "body_content_types": [],
-      "request_body_required": false,
-      "body_required_fields": [],
-      "body_optional_fields": [],
-      "body_template": null,
-      "auth": {
-        "required_by_spec": false,
-        "security_requirements": [],
-        "authorization_value": null
-      },
-      "candidate_value_sources": [],
-      "schema_status": "unknown_from_inventory_only",
-      "observed_har_request_count": 2,
-      "observed_fields_without_schema": []
-    },
-    {
-      "operation_id": "har_only_get_49",
-      "method": "GET",
-      "path_template": "/images/logo192.png",
-      "url_template": "http://localhost:8888/images/logo192.png",
-      "parameters": [],
-      "query_template": {},
-      "headers_template": {},
-      "body_content_types": [],
-      "request_body_required": false,
-      "body_required_fields": [],
-      "body_optional_fields": [],
-      "body_template": null,
-      "auth": {
-        "required_by_spec": false,
-        "security_requirements": [],
-        "authorization_value": null
-      },
-      "candidate_value_sources": [],
-      "schema_status": "unknown_from_inventory_only",
-      "observed_har_request_count": 2,
-      "observed_fields_without_schema": []
-    },
-    {
-      "operation_id": "har_only_get_50",
-      "method": "GET",
-      "path_template": "/images/seat.svg",
-      "url_template": "http://localhost:8888/images/seat.svg",
-      "parameters": [],
-      "query_template": {},
-      "headers_template": {},
-      "body_content_types": [],
-      "request_body_required": false,
-      "body_required_fields": [],
-      "body_optional_fields": [],
-      "body_template": null,
-      "auth": {
-        "required_by_spec": false,
-        "security_requirements": [],
-        "authorization_value": null
-      },
-      "candidate_value_sources": [],
-      "schema_status": "unknown_from_inventory_only",
-      "observed_har_request_count": 4,
-      "observed_fields_without_schema": []
-    },
-    {
-      "operation_id": "har_only_get_51",
-      "method": "GET",
-      "path_template": "/images/wheel.svg",
-      "url_template": "http://localhost:8888/images/wheel.svg",
-      "parameters": [],
-      "query_template": {},
-      "headers_template": {},
-      "body_content_types": [],
-      "request_body_required": false,
-      "body_required_fields": [],
-      "body_optional_fields": [],
-      "body_template": null,
-      "auth": {
-        "required_by_spec": false,
-        "security_requirements": [],
-        "authorization_value": null
-      },
-      "candidate_value_sources": [],
-      "schema_status": "unknown_from_inventory_only",
-      "observed_har_request_count": 4,
-      "observed_fields_without_schema": []
-    },
-    {
-      "operation_id": "har_only_get_52",
-      "method": "GET",
-      "path_template": "/login",
-      "url_template": "http://localhost:8888/login",
-      "parameters": [],
-      "query_template": {},
-      "headers_template": {},
-      "body_content_types": [],
-      "request_body_required": false,
-      "body_required_fields": [],
-      "body_optional_fields": [],
-      "body_template": null,
-      "auth": {
-        "required_by_spec": false,
-        "security_requirements": [],
-        "authorization_value": null
-      },
-      "candidate_value_sources": [],
-      "schema_status": "unknown_from_inventory_only",
-      "observed_har_request_count": 1,
-      "observed_fields_without_schema": []
-    },
-    {
-      "operation_id": "har_only_get_53",
-      "method": "GET",
-      "path_template": "/manifest.json",
-      "url_template": "http://localhost:8888/manifest.json",
-      "parameters": [],
-      "query_template": {},
-      "headers_template": {},
-      "body_content_types": [],
-      "request_body_required": false,
-      "body_required_fields": [],
-      "body_optional_fields": [],
-      "body_template": null,
-      "auth": {
-        "required_by_spec": false,
-        "security_requirements": [],
-        "authorization_value": null
-      },
-      "candidate_value_sources": [],
-      "schema_status": "unknown_from_inventory_only",
-      "observed_har_request_count": 2,
-      "observed_fields_without_schema": []
-    },
-    {
-      "operation_id": "har_only_get_54",
-      "method": "GET",
-      "path_template": "/my-profile",
-      "url_template": "http://localhost:8888/my-profile",
-      "parameters": [],
-      "query_template": {},
-      "headers_template": {},
-      "body_content_types": [],
-      "request_body_required": false,
-      "body_required_fields": [],
-      "body_optional_fields": [],
-      "body_template": null,
-      "auth": {
-        "required_by_spec": false,
-        "security_requirements": [],
-        "authorization_value": null
-      },
-      "candidate_value_sources": [],
-      "schema_status": "unknown_from_inventory_only",
-      "observed_har_request_count": 1,
-      "observed_fields_without_schema": []
-    },
-    {
-      "operation_id": "har_only_get_55",
-      "method": "GET",
-      "path_template": "/static/css/main.dd33429d.css",
-      "url_template": "http://localhost:8888/static/css/main.dd33429d.css",
-      "parameters": [],
-      "query_template": {},
-      "headers_template": {},
-      "body_content_types": [],
-      "request_body_required": false,
-      "body_required_fields": [],
-      "body_optional_fields": [],
-      "body_template": null,
-      "auth": {
-        "required_by_spec": false,
-        "security_requirements": [],
-        "authorization_value": null
-      },
-      "candidate_value_sources": [],
-      "schema_status": "unknown_from_inventory_only",
-      "observed_har_request_count": 2,
-      "observed_fields_without_schema": []
-    },
-    {
-      "operation_id": "har_only_get_56",
-      "method": "GET",
-      "path_template": "/static/js/main.8c78208c.js",
-      "url_template": "http://localhost:8888/static/js/main.8c78208c.js",
-      "parameters": [],
-      "query_template": {},
-      "headers_template": {},
-      "body_content_types": [],
-      "request_body_required": false,
-      "body_required_fields": [],
-      "body_optional_fields": [],
-      "body_template": null,
-      "auth": {
-        "required_by_spec": false,
-        "security_requirements": [],
-        "authorization_value": null
-      },
-      "candidate_value_sources": [],
-      "schema_status": "unknown_from_inventory_only",
-      "observed_har_request_count": 2,
-      "observed_fields_without_schema": []
-    },
-    {
-      "operation_id": "har_only_get_57",
-      "method": "GET",
-      "path_template": "/static/media/chatbot.a61725c2f5501ec93ec086b78faf4499.svg",
-      "url_template": "http://localhost:8888/static/media/chatbot.a61725c2f5501ec93ec086b78faf4499.svg",
-      "parameters": [],
-      "query_template": {},
-      "headers_template": {},
-      "body_content_types": [],
-      "request_body_required": false,
-      "body_required_fields": [],
-      "body_optional_fields": [],
-      "body_template": null,
-      "auth": {
-        "required_by_spec": false,
-        "security_requirements": [],
-        "authorization_value": null
-      },
-      "candidate_value_sources": [],
-      "schema_status": "unknown_from_inventory_only",
-      "observed_har_request_count": 2,
-      "observed_fields_without_schema": []
-    },
-    {
-      "operation_id": "har_only_get_58",
-      "method": "GET",
-      "path_template": "/static/media/default_profile_pic.ef3972048d3c6a3e08d1.png",
-      "url_template": "http://localhost:8888/static/media/default_profile_pic.ef3972048d3c6a3e08d1.png",
-      "parameters": [],
-      "query_template": {},
-      "headers_template": {},
-      "body_content_types": [],
-      "request_body_required": false,
-      "body_required_fields": [],
-      "body_optional_fields": [],
-      "body_template": null,
-      "auth": {
-        "required_by_spec": false,
-        "security_requirements": [],
-        "authorization_value": null
-      },
-      "candidate_value_sources": [],
-      "schema_status": "unknown_from_inventory_only",
-      "observed_har_request_count": 2,
-      "observed_fields_without_schema": []
-    },
-    {
       "operation_id": "get_workshop_users_all",
       "method": "GET",
       "path_template": "/workshop/api/management/users/all",
@@ -1703,7 +1525,8 @@
           "in": "query",
           "required": false,
           "schema": {
-            "type": "integer"
+            "type": "integer",
+            "example": "30"
           },
           "value_template": "{{input.query.limit}}"
         },
@@ -1712,7 +1535,8 @@
           "in": "query",
           "required": false,
           "schema": {
-            "type": "integer"
+            "type": "integer",
+            "example": "0"
           },
           "value_template": "{{input.query.offset}}"
         }
@@ -1729,6 +1553,9 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -1758,6 +1585,9 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -1784,7 +1614,8 @@
           "required": true,
           "schema": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "example": 2
           },
           "value_template": "{{input.query.report_id}}"
         }
@@ -1800,6 +1631,9 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -1825,7 +1659,8 @@
           "in": "query",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "TRAC_MECH1"
           },
           "value_template": "{{input.query.mechanic_code}}"
         },
@@ -1834,7 +1669,8 @@
           "in": "query",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "My car has engine trouble, and I need urgent help!"
           },
           "value_template": "{{input.query.problem_details}}"
         },
@@ -1843,7 +1679,8 @@
           "in": "query",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "0BZCX25UTBJ987271"
           },
           "value_template": "{{input.query.vin}}"
         }
@@ -1861,6 +1698,10 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200",
+        "400"
+      ],
       "auth": {
         "required_by_spec": false,
         "security_requirements": [],
@@ -1883,7 +1724,8 @@
           "required": true,
           "schema": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "example": 30
           },
           "value_template": "{{input.query.limit}}"
         },
@@ -1893,7 +1735,8 @@
           "required": true,
           "schema": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "example": 0
           },
           "value_template": "{{input.query.offset}}"
         }
@@ -1910,6 +1753,11 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200",
+        "401",
+        "403"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -1954,6 +1802,10 @@
         "password": "{{input.body.password}}",
         "mechanic_code": "{{input.body.mechanic_code}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "400"
+      ],
       "auth": {
         "required_by_spec": false,
         "security_requirements": [],
@@ -1996,6 +1848,11 @@
         "problem_details": "{{input.body.problem_details}}",
         "mechanic_code": "{{input.body.mechanic_code}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "400",
+        "503"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -2034,6 +1891,10 @@
         "amount": "{{input.body.amount}}",
         "coupon_code": "{{input.body.coupon_code}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "400"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -2072,6 +1933,10 @@
         "product_id": "{{input.body.product_id}}",
         "quantity": "{{input.body.quantity}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "400"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -2154,7 +2019,8 @@
           "required": true,
           "schema": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "example": 30
           },
           "value_template": "{{input.query.limit}}"
         },
@@ -2164,7 +2030,8 @@
           "required": true,
           "schema": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "example": 0
           },
           "value_template": "{{input.query.offset}}"
         }
@@ -2181,6 +2048,9 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -2206,7 +2076,8 @@
           "in": "query",
           "required": true,
           "schema": {
-            "type": "integer"
+            "type": "integer",
+            "example": 33
           },
           "value_template": "{{input.query.order_id}}"
         }
@@ -2222,6 +2093,11 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200",
+        "400",
+        "403"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -2239,15 +2115,17 @@
           "target_locations": [
             "query.order_id"
           ],
-          "confidence": "candidate",
+          "confidence": "har_observed_candidate",
           "review_before_use": true,
           "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
         },
         {
           "source_operation": "get_order_byID",
-          "source_field_candidate": "",
-          "target_field": "",
-          "target_locations": [],
+          "source_field_candidate": "order.id",
+          "target_field": "order_id",
+          "target_locations": [
+            "query.order_id"
+          ],
           "confidence": "har_observed_candidate",
           "review_before_use": true,
           "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
@@ -2293,6 +2171,10 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200",
+        "403"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -2310,7 +2192,7 @@
           "target_locations": [
             "path.order_id"
           ],
-          "confidence": "candidate",
+          "confidence": "har_observed_candidate",
           "review_before_use": true,
           "note": "Graph edge is a hypothesis; verify the value and direction before wiring it into a live request."
         },
@@ -2364,6 +2246,11 @@
         "product_id": "{{input.body.product_id}}",
         "quantity": "{{input.body.quantity}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "400",
+        "403"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -2471,6 +2358,9 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -2511,6 +2401,10 @@
         "price": "{{input.body.price}}",
         "image_url": "{{input.body.image_url}}"
       },
+      "expected_response_statuses": [
+        "200",
+        "400"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [
@@ -2536,7 +2430,8 @@
           "in": "header",
           "required": true,
           "schema": {
-            "type": "string"
+            "type": "string",
+            "example": "*/*"
           },
           "value_template": "{{input.header.Accept}}"
         }
@@ -2550,6 +2445,9 @@
       "body_required_fields": [],
       "body_optional_fields": [],
       "body_template": null,
+      "expected_response_statuses": [
+        "200"
+      ],
       "auth": {
         "required_by_spec": true,
         "security_requirements": [

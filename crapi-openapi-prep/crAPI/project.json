@@ -1,12 +1,12 @@
 {
-  "project_version": 1,
-  "name": "crapi",
-  "base_url": "http://localhost:8888",
-  "allowed_host": "localhost",
-  "openapi": "C:\\Fuzzing\\crapi-openapi-prep\\crapi-openapi-spec.json",
-  "har_files": [
-    "C:\\Fuzzing\\crapi-openapi-prep\\127.0.0.1.har",
-    "C:\\Fuzzing\\crapi-openapi-prep\\localhost.har"
-  ],
-  "build_dir": "build"
+    "project_version":  1,
+    "name":  "crapi",
+    "base_url":  "http://localhost:8888",
+    "allowed_host":  "localhost",
+    "openapi":  "C:\\Fuzzing\\crapi-openapi-prep\\crAPI\\inputs\\crapi-openapi-spec.json",
+    "har_files":  [
+                      "C:\\Fuzzing\\crapi-openapi-prep\\crAPI\\inputs\\127.0.0.1.har",
+                      "C:\\Fuzzing\\crapi-openapi-prep\\crAPI\\inputs\\localhost.har"
+                  ],
+    "build_dir":  "build"
 }

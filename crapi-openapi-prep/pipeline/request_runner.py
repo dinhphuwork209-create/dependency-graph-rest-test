@@ -37,12 +37,100 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urlsplit, urlunsplit
-from urllib.request import Request, urlopen
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
 TOKEN_RE = re.compile(r"\{\{(input|auth)\.([^{}]+)}}")
 LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1"}
+
+STATUS_DETAILS = {
+    200: ("success", "ok", "Thành công"),
+    201: ("success", "created", "Đã tạo tài nguyên"),
+    202: ("success", "accepted", "Đã nhận yêu cầu xử lý"),
+    203: ("success", "non_authoritative_information", "Thành công; thông tin do nguồn trung gian cung cấp"),
+    204: ("success", "no_content", "Thành công; không có response body"),
+    205: ("success", "reset_content", "Thành công; client nên đặt lại nội dung hiển thị"),
+    206: ("success", "partial_content", "Thành công; trả về một phần tài nguyên"),
+    300: ("redirect", "multiple_choices", "Có nhiều lựa chọn tài nguyên"),
+    301: ("redirect", "moved_permanently", "Tài nguyên đã chuyển hướng vĩnh viễn"),
+    302: ("redirect", "found", "Tài nguyên đang chuyển hướng tạm thời"),
+    303: ("redirect", "see_other", "Client cần truy cập URI khác"),
+    304: ("redirect", "not_modified", "Tài nguyên không thay đổi"),
+    307: ("redirect", "temporary_redirect", "Chuyển hướng tạm thời; giữ nguyên method"),
+    308: ("redirect", "permanent_redirect", "Chuyển hướng vĩnh viễn; giữ nguyên method"),
+    400: ("client_error", "bad_request", "Request không hợp lệ"),
+    401: ("client_error", "authentication_required", "Thiếu hoặc sai thông tin xác thực"),
+    403: ("client_error", "forbidden", "Không có quyền truy cập"),
+    404: ("client_error", "not_found", "Không tìm thấy tài nguyên hoặc route"),
+    405: ("client_error", "method_not_allowed", "Method không được hỗ trợ cho route"),
+    408: ("client_error", "request_timeout", "Server hết thời gian chờ request"),
+    409: ("client_error", "conflict", "Request xung đột với trạng thái hiện tại"),
+    410: ("client_error", "gone", "Tài nguyên đã bị xóa vĩnh viễn"),
+    412: ("client_error", "precondition_failed", "Điều kiện của request không thỏa mãn"),
+    413: ("client_error", "payload_too_large", "Request body quá lớn"),
+    415: ("client_error", "unsupported_media_type", "Media type không được hỗ trợ"),
+    422: ("client_error", "validation_error", "Dữ liệu không vượt qua kiểm tra ngữ nghĩa"),
+    423: ("client_error", "locked", "Tài nguyên đang bị khóa"),
+    424: ("client_error", "failed_dependency", "Request phụ thuộc thất bại"),
+    425: ("client_error", "too_early", "Server từ chối request có thể bị phát lại"),
+    429: ("client_error", "rate_limited", "Vượt giới hạn tần suất"),
+    431: ("client_error", "headers_too_large", "Request headers quá lớn"),
+    451: ("client_error", "unavailable_for_legal_reasons", "Tài nguyên không khả dụng vì lý do pháp lý"),
+    500: ("server_error", "internal_server_error", "Lỗi nội bộ server"),
+    501: ("server_error", "not_implemented", "Server chưa hỗ trợ chức năng này"),
+    502: ("server_error", "bad_gateway", "Gateway nhận phản hồi không hợp lệ"),
+    503: ("server_error", "service_unavailable", "Service tạm thời không khả dụng"),
+    504: ("server_error", "gateway_timeout", "Gateway hết thời gian chờ upstream"),
+    505: ("server_error", "http_version_not_supported", "Phiên bản HTTP không được hỗ trợ"),
+    507: ("server_error", "insufficient_storage", "Server không đủ dung lượng lưu trữ"),
+    508: ("server_error", "loop_detected", "Server phát hiện vòng lặp"),
+    511: ("server_error", "network_authentication_required", "Cần xác thực ở tầng mạng"),
+}
+RETRYABLE_STATUS_CODES = {408, 425, 429, 502, 503, 504}
+
+
+def classify_status_code(status: int, expected_statuses: list[str] | None = None) -> dict[str, Any]:
+    """Classify an HTTP status and compare it to documented OpenAPI responses."""
+    if status in STATUS_DETAILS:
+        category, name, meaning = STATUS_DETAILS[status]
+    elif 100 <= status < 200:
+        category, name, meaning = "informational", "other_informational", "Thông tin tạm thời; chưa phải kết quả cuối"
+    elif 200 <= status < 300:
+        category, name, meaning = "success", "other_success", "Thành công theo nhóm 2xx"
+    elif 300 <= status < 400:
+        category, name, meaning = "redirect", "other_redirect", "Chuyển hướng hoặc response cần xử lý riêng"
+    elif 400 <= status < 500:
+        category, name, meaning = "client_error", "other_client_error", "Server từ chối request phía client"
+    elif 500 <= status < 600:
+        category, name, meaning = "server_error", "other_server_error", "Server không thể hoàn tất request"
+    else:
+        category, name, meaning = "invalid_status", "outside_http_range", "Status code nằm ngoài khoảng HTTP chuẩn"
+
+    spec_match: bool | None = None
+    if expected_statuses:
+        spec_match = False
+        for expected in expected_statuses:
+            token = str(expected).strip().upper()
+            if token == "DEFAULT":
+                spec_match = True
+                break
+            if token.isdigit() and int(token) == status:
+                spec_match = True
+                break
+            if len(token) == 3 and token[0] in "12345" and token[1:] == "XX" and status // 100 == int(token[0]):
+                spec_match = True
+                break
+
+    return {
+        "code": status,
+        "category": category,
+        "name": name,
+        "meaning": meaning,
+        "is_success": category == "success",
+        "retryable": status in RETRYABLE_STATUS_CODES,
+        "openapi_expected": spec_match,
+    }
 
 
 def get_authorization(inputs: dict[str, Any]) -> str | None:
@@ -201,6 +289,15 @@ def build_url(base_url: str, request_template: dict[str, Any],
     return urlunsplit((parts.scheme, parts.netloc, path, query_string, ""))
 
 
+def safe_report_url(url: str, request_template: dict[str, Any]) -> str:
+    """Keep route shape while hiding concrete path/query values in run reports."""
+    parts = urlsplit(url)
+    path = request_template.get("path_template") or parts.path
+    query_keys = [key for key, _value in parse_qsl(parts.query, keep_blank_values=True)]
+    redacted_query = urlencode([(key, "<redacted>") for key in query_keys])
+    return urlunsplit((parts.scheme, parts.netloc, path, redacted_query, ""))
+
+
 def summarize_response_body(raw: bytes) -> tuple[Any, list[str]]:
     if not raw:
         return None, []
@@ -227,7 +324,8 @@ def request_once(method: str, url: str, headers: dict[str, str], body: Any,
 
     request = Request(url, data=encoded_body, headers=headers, method=method)
     try:
-        with urlopen(request, timeout=timeout) as response:
+        # Surface redirects as 3xx responses instead of silently following them.
+        with build_opener(NoRedirectHandler()).open(request, timeout=timeout) as response:
             raw = response.read()
             parsed, keys = summarize_response_body(raw)
             return response.status, parsed, keys
@@ -240,9 +338,18 @@ def request_once(method: str, url: str, headers: dict[str, str], body: Any,
         raise RuntimeError(f"Connection failed: {error.reason}") from None
 
 
+class NoRedirectHandler(HTTPRedirectHandler):
+    """Do not hide 3xx responses or follow them to an unreviewed host."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def run(plan: dict[str, Any], workflow: dict[str, Any], *, execute: bool,
         base_url: str, timeout: float, delay: float,
-        max_requests: int, allowed_hosts: set[str] | None = None) -> dict[str, Any]:
+        max_requests: int, allowed_hosts: set[str] | None = None,
+        prior_state: dict[str, Any] | None = None,
+        state_output: Path | None = None) -> dict[str, Any]:
     request_by_id = {
         item.get("operation_id"): item
         for item in plan.get("requests", [])
@@ -256,7 +363,20 @@ def run(plan: dict[str, Any], workflow: dict[str, Any], *, execute: bool,
             f"Workflow has {len(steps)} steps; maximum is {max_requests}"
         )
 
-    variables: dict[str, Any] = dict(workflow.get("variables", {}))
+    if state_output is not None and not execute:
+        raise ValueError("--state-output requires --execute so preview cannot overwrite runtime state")
+    prior_state = prior_state or {}
+    variables: dict[str, Any] = {
+        item["name"]: item["value"]
+        for item in prior_state.get("available_variables", [])
+        if isinstance(item, dict) and item.get("name") and "value" in item
+    }
+    variables.update(workflow.get("variables", {}))
+    variable_metadata = {
+        item["name"]: item
+        for item in prior_state.get("available_variables", [])
+        if isinstance(item, dict) and item.get("name")
+    }
     report_steps = []
     for index, step in enumerate(steps, start=1):
         operation_id = step.get("operation_id")
@@ -280,8 +400,8 @@ def run(plan: dict[str, Any], workflow: dict[str, Any], *, execute: bool,
                 allow_missing=preview,
             )
         if step.get("body_override") is not None:
-            body = resolve_value(
-                step["body_override"], variables, allow_missing=preview
+            body = render_value(
+                step["body_override"], inputs, variables, allow_missing=preview
             )
 
         # The plan keeps auth separate from headers to avoid persisting tokens.
@@ -309,9 +429,14 @@ def run(plan: dict[str, Any], workflow: dict[str, Any], *, execute: bool,
             "step": index,
             "operation_id": operation_id,
             "method": method,
-            "url": url,
+            "url": safe_report_url(url, template),
             "status": "preview_only",
+            "outcome": "not_evaluated_preview",
             "saved_variable_names": [],
+            "data_dependencies": [
+                {"variable": name, "response_path": path, "status": "not_evaluated_preview"}
+                for name, path in step.get("save", {}).items()
+            ],
             "assertions": "not_run_preview",
         }
         if not execute:
@@ -338,6 +463,10 @@ def run(plan: dict[str, Any], workflow: dict[str, Any], *, execute: bool,
             "elapsed_ms": elapsed_ms,
             "response_json_keys": response_keys,
         })
+        status_classification = classify_status_code(
+            status, template.get("expected_response_statuses")
+        )
+        record["status_classification"] = status_classification
         assertion_results = evaluate_assertions(
             status, response_value, step.get("assert", {})
         )
@@ -345,22 +474,58 @@ def run(plan: dict[str, Any], workflow: dict[str, Any], *, execute: bool,
         record["assertions_passed"] = all(
             item["passed"] for item in assertion_results
         )
-        report_steps.append(record)
 
         save_map = step.get("save", {})
+        dependency_results = []
+        missing_dependency = False
         for variable_name, response_path in save_map.items():
-            if response_value is None:
-                raise ValueError(
-                    f"Step {index} returned no JSON; cannot save {variable_name}"
-                )
-            variables[variable_name] = json_path(response_value, response_path)
-            record["saved_variable_names"].append(variable_name)
+            try:
+                variables[variable_name] = json_path(response_value, response_path)
+                record["saved_variable_names"].append(variable_name)
+                variable_metadata[variable_name] = {
+                    "name": variable_name,
+                    "producer_operation": operation_id,
+                    "response_path": response_path,
+                    "type": type(variables[variable_name]).__name__,
+                }
+                dependency_results.append({
+                    "variable": variable_name,
+                    "response_path": response_path,
+                    "status": "available",
+                })
+            except (ValueError, TypeError, IndexError):
+                missing_dependency = True
+                dependency_results.append({
+                    "variable": variable_name,
+                    "response_path": response_path,
+                    "status": "missing",
+                })
+        record["data_dependencies"] = dependency_results
+        if missing_dependency:
+            record["stopped_after_missing_dependency"] = True
 
-        if status >= 400:
-            record["stopped_after_error"] = True
+        if not status_classification["is_success"]:
+            record["outcome"] = status_classification["category"]
+        elif status_classification["openapi_expected"] is False:
+            record["outcome"] = "unexpected_status"
+        elif not record["assertions_passed"]:
+            record["outcome"] = "assertion_failed"
+        elif missing_dependency:
+            record["outcome"] = "missing_dependency"
+        else:
+            record["outcome"] = "passed"
+        report_steps.append(record)
+
+        if not status_classification["is_success"]:
+            record["stopped_after_non_success_status"] = True
+            break
+        if status_classification["openapi_expected"] is False:
+            record["stopped_after_unexpected_status"] = True
             break
         if not record["assertions_passed"]:
             record["stopped_after_assertion_failure"] = True
+            break
+        if missing_dependency:
             break
         if delay > 0 and index < len(steps):
             time.sleep(delay)
@@ -372,12 +537,46 @@ def run(plan: dict[str, Any], workflow: dict[str, Any], *, execute: bool,
         for check in item["assertions"]
     ]
     failed_assertions = sum(not item["passed"] for item in completed_assertions)
-    return {
+    if not execute:
+        workflow_status = "not_evaluated_preview"
+    elif any(item.get("outcome") == "server_error" for item in report_steps):
+        workflow_status = "server_error"
+    elif any(item.get("outcome") == "client_error" for item in report_steps):
+        workflow_status = "client_error"
+    elif any(item.get("outcome") == "redirect" for item in report_steps):
+        workflow_status = "redirect"
+    elif any(item.get("outcome") == "informational" for item in report_steps):
+        workflow_status = "informational"
+    elif any(item.get("outcome") == "unexpected_status" for item in report_steps):
+        workflow_status = "unexpected_status"
+    elif any(item.get("outcome") == "assertion_failed" for item in report_steps):
+        workflow_status = "assertion_failed"
+    elif any(item.get("outcome") == "missing_dependency" for item in report_steps):
+        workflow_status = "blocked_dependency"
+    elif len(report_steps) < len(steps):
+        workflow_status = "incomplete"
+    else:
+        workflow_status = "passed"
+    status_counts: dict[str, int] = {}
+    for item in report_steps:
+        classification = item.get("status_classification")
+        if classification:
+            category = classification["category"]
+            status_counts[category] = status_counts.get(category, 0) + 1
+    report = {
+        "report_version": 2,
         "workflow": workflow.get("name", "unnamed-workflow"),
         "mode": "executed" if execute else "preview_only",
         "target_base_url": base_url,
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
         "http_requests_sent": len(report_steps) if execute else 0,
+        "workflow_summary": {
+            "status": workflow_status,
+            "steps_planned": len(steps),
+            "steps_with_response": sum(isinstance(item.get("status"), int) for item in report_steps),
+            "steps_reported": len(report_steps),
+            "status_code_groups": status_counts,
+        },
         "assertion_summary": {
             "status": "not_run" if not execute else (
                 "passed" if failed_assertions == 0 else "failed"
@@ -392,6 +591,46 @@ def run(plan: dict[str, Any], workflow: dict[str, Any], *, execute: bool,
             "Remote target hosts must be explicitly allowed with --allow-host.",
         ],
     }
+    if state_output is not None:
+        last_step = next(
+            (item for item in reversed(report_steps) if isinstance(item.get("status"), int)),
+            None,
+        )
+        completed = list(prior_state.get("completed_operations", []))
+        attempted = list(prior_state.get("attempted_operations", []))
+        attempted.extend(
+            item["operation_id"]
+            for item in report_steps
+            if isinstance(item.get("status"), int) and item.get("operation_id") not in attempted
+        )
+        completed.extend(
+            item["operation_id"]
+            for item in report_steps
+            if item.get("outcome") == "passed" and item.get("operation_id") not in completed
+        )
+        state = {
+            "state_version": 1,
+            "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "completed_operations": completed,
+            "attempted_operations": attempted,
+            "last_operation_id": last_step.get("operation_id") if last_step else prior_state.get("last_operation_id"),
+            "last_outcome": last_step.get("outcome") if last_step else prior_state.get("last_outcome"),
+            "last_status_classification": last_step.get("status_classification") if last_step else prior_state.get("last_status_classification"),
+            "last_response_json_keys": last_step.get("response_json_keys", []) if last_step else prior_state.get("last_response_json_keys", []),
+            "available_variables": [
+                {**metadata, "value": variables[name]}
+                for name, metadata in variable_metadata.items()
+                if name in variables
+            ],
+        }
+        state_output.parent.mkdir(parents=True, exist_ok=True)
+        state_output.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        report["runtime_state"] = {
+            "written_to": str(state_output),
+            "available_variable_count": len(state["available_variables"]),
+            "contains_response_values": bool(state["available_variables"]),
+        }
+    return report
 
 
 def main() -> None:
@@ -399,6 +638,8 @@ def main() -> None:
     parser.add_argument("--plan", type=Path, default=Path("request-plan.json"))
     parser.add_argument("--workflow", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("run-report.json"))
+    parser.add_argument("--state", type=Path, help="Load prior local runtime state (response values stay local)")
+    parser.add_argument("--state-output", type=Path, help="Save runtime state separately from the sanitized run report")
     parser.add_argument("--base-url", help="Override the plan's target API base URL")
     parser.add_argument("--allow-host", action="append", default=[], help="Explicitly allow this target hostname; repeat as needed")
     parser.add_argument("--timeout", type=float, default=10.0)
@@ -411,9 +652,12 @@ def main() -> None:
     args = parser.parse_args()
     if args.timeout <= 0 or args.delay < 0 or args.max_requests <= 0:
         parser.error("timeout/max-requests must be positive and delay non-negative")
+    if args.state_output and not args.execute:
+        parser.error("--state-output requires --execute")
 
     plan = load_json(args.plan)
     workflow = load_json(args.workflow)
+    prior_state = load_json(args.state) if args.state else None
     base_url = (args.base_url or plan.get("base_url", "")).rstrip("/")
     if not base_url:
         parser.error("No base URL in request plan; pass --base-url")
@@ -426,6 +670,8 @@ def main() -> None:
         delay=args.delay,
         max_requests=args.max_requests,
         allowed_hosts={host.lower() for host in args.allow_host},
+        prior_state=prior_state,
+        state_output=args.state_output,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(

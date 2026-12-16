@@ -237,12 +237,14 @@ def enrich_graph(graph, analysis):
     order_counts = analysis["order_counts"]
     for source, target in sorted(all_pairs):
         edge = by_pair.get((source, target))
+        matched_fields = sorted(analysis.get("matched_fields", {}).get((source, target), set()))
+        target_fields = sorted({request_field for _, request_field in matched_fields})
         if edge is None and (source, target) in value_counts:
             edge = {
                 "from": source,
                 "to": target,
                 "type": "candidate_data_dependency",
-                "field": "",
+                "field": target_fields[0] if len(target_fields) == 1 else "",
                 "confidence": "har_observed_candidate",
                 "evidence": [],
             }
@@ -250,14 +252,31 @@ def enrich_graph(graph, analysis):
             by_pair[(source, target)] = edge
         if edge is None:
             continue
+        if not edge.get("field") and len(target_fields) == 1:
+            edge["field"] = target_fields[0]
+        if matched_fields:
+            har_bindings = [
+                {
+                    "field": request_field,
+                    "producer_field": response_field,
+                    "producer_field_source": "har_observed_response_value",
+                    "consumer_field_source": "har_observed_request_value",
+                    "basis": "Exact identifier value equality observed in local HAR captures.",
+                }
+                for response_field, request_field in matched_fields
+            ]
+            old_evidence = edge.get("evidence", [])
+            edge["evidence"] = har_bindings + [item for item in old_evidence if item not in har_bindings]
+            edge["confidence"] = "har_observed_candidate"
         edge["har_evidence"] = {
             "chronological_precedence_count": order_counts.get((source, target), 0),
             "adjacent_call_count": adjacent_counts.get((source, target), 0),
             "matching_identifier_value_count": sum(value_counts.get((source, target), {}).values()),
             "matching_identifier_fields": [
                 {"response_field": out_name, "request_field": in_name}
-                for out_name, in_name in sorted(analysis["matched_fields"].get((source, target), set()))
-            ] if "matched_fields" in analysis else [],
+                for out_name, in_name in matched_fields
+            ],
+            "binding_status": "unique_target_field" if len(target_fields) == 1 else ("ambiguous_target_field" if len(target_fields) > 1 else "no_value_match"),
             "values_redacted": True,
         }
     edges.sort(key=lambda edge: (edge.get("from", ""), edge.get("to", ""), edge.get("field", "")))

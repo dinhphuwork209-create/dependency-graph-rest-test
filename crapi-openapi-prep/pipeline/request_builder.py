@@ -186,6 +186,11 @@ def build_operation_template(
         "body_required_fields": body_required_fields,
         "body_optional_fields": body_optional_fields,
         "body_template": body_template,
+        "expected_response_statuses": [
+            str(response.get("status"))
+            for response in operation.get("responses", [])
+            if response.get("status") is not None
+        ],
         "auth": {
             "required_by_spec": bool(security),
             "security_requirements": security,

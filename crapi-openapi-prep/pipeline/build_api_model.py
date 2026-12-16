@@ -54,7 +54,13 @@ def schema_summary(schema, document):
 
     result = {
         key: resolved[key]
-        for key in ("type", "format", "description", "enum", "nullable")
+        for key in (
+            "type", "format", "description", "enum", "nullable",
+            "default", "example", "examples", "minimum", "maximum",
+            "exclusiveMinimum", "exclusiveMaximum", "multipleOf",
+            "minLength", "maxLength", "minItems", "maxItems",
+            "pattern", "readOnly", "writeOnly",
+        )
         if key in resolved
     }
 
@@ -190,7 +196,9 @@ def build_api_model(document, inventory):
                 parameters.append({
                     "name": parameter.get("name", ""),
                     "in": parameter.get("in", "unknown"),
-                    "required": bool(parameter.get("required", False)),
+                    # OpenAPI path parameters are required even if a broken
+                    # producer omits the explicit flag in the document.
+                    "required": bool(parameter.get("required", parameter.get("in") == "path")),
                     "schema": schema_summary(
                         parameter.get("schema", {}),
                         document,
@@ -360,7 +368,7 @@ def main():
         "--openapi",
         required=True,
         type=Path,
-        help="Đường dẫn tới crapi-openapi-spec.json",
+        help="Đường dẫn tới tệp OpenAPI",
     )
     parser.add_argument(
         "--inventory",

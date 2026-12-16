@@ -1,4 +1,4 @@
-"""Read-only OpenAPI/HAR inventory for the local OWASP crAPI research lab."""
+"""Read-only OpenAPI/HAR inventory for a configured API."""
 from __future__ import annotations
 import argparse, csv, json, re
 from collections import Counter, defaultdict
@@ -6,6 +6,25 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 METHODS={"get","post","put","patch","delete","options","head"}
+STATIC_SUFFIXES={".css", ".js", ".mjs", ".map", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".woff", ".woff2", ".ttf", ".eot"}
+STATIC_PREFIXES=("/static/", "/images/", "/assets/")
+STATIC_PATHS={"/manifest.json", "/favicon.ico"}
+
+def header_value(headers, name):
+    return next((str(h.get("value", "")) for h in headers or [] if h.get("name", "").lower()==name.lower()), "")
+
+def non_api_har_reason(method, path, request, response):
+    lower=path.lower()
+    suffix=Path(lower).suffix
+    if lower in STATIC_PATHS or lower.startswith(STATIC_PREFIXES) or suffix in STATIC_SUFFIXES:
+        return "static_asset_path"
+    accept=header_value(request.get("headers"), "accept").lower()
+    mime=str(response.get("content",{}).get("mimeType", "")).split(";",1)[0].lower()
+    if method=="GET" and mime=="text/html" and "text/html" in accept:
+        return "html_document_navigation"
+    if method=="GET" and mime=="text/html" and "image/" in accept:
+        return "image_asset_fallback"
+    return ""
 def resolve_ref(value, doc):
     seen=set()
     while isinstance(value,dict) and "$ref" in value:
@@ -63,7 +82,7 @@ def main():
                 for mt,media in rb.get("content",{}).items():
                     types.append(mt); inp += [f"{x}:body" for x in fields(media.get("schema",{}),doc)]
             ops.append({"method":method.upper(),"path":path,"operation_id":op.get("operationId",""),"inputs":", ".join(dict.fromkeys(inp)),"content_types":", ".join(types),"matcher":matcher(path),"literal":sum(not x.startswith("{") for x in path.strip("/").split("/"))})
-    obs=defaultdict(lambda:{"count":0,"statuses":Counter(),"request_fields":set(),"response_keys":set()}); extra=Counter(); extra_obs=defaultdict(lambda:{"count":0,"statuses":Counter(),"request_fields":set(),"response_keys":set()}); api_count=0
+    obs=defaultdict(lambda:{"count":0,"statuses":Counter(),"request_fields":set(),"response_keys":set()}); extra=Counter(); extra_obs=defaultdict(lambda:{"count":0,"statuses":Counter(),"request_fields":set(),"response_keys":set()}); filtered=Counter(); api_count=0
     for e in har_entries:
         req=e.get("request",{}); resp=e.get("response",{}); u=urlsplit(req.get("url",""))
         if not same_origin(u): continue
@@ -72,8 +91,14 @@ def main():
             if api_path==base_path: api_path="/"
             elif api_path.startswith(base_path+"/"): api_path=api_path[len(base_path):]
             else: continue
-        api_count+=1; method=req.get("method","").upper(); candidates=[o for o in ops if o["method"]==method and o["matcher"].fullmatch(api_path)]
+        method=req.get("method","").upper(); candidates=[o for o in ops if o["method"]==method and o["matcher"].fullmatch(api_path)]
         candidates.sort(key=lambda o:(o["path"]==api_path,o["literal"]),reverse=True)
+        if not candidates:
+            reason=non_api_har_reason(method,api_path,req,resp)
+            if reason:
+                filtered[(method,api_path,reason)]+=1
+                continue
+        api_count+=1
         if not candidates:
             extra[(method,api_path)]+=1; row=extra_obs[(method,api_path)]; row["count"]+=1; row["statuses"][str(resp.get("status","?"))]+=1
         else:
@@ -95,12 +120,15 @@ def main():
         w=csv.writer(f); w.writerow(["method","path","har_requests","har_statuses"])
         for (m,p),n in sorted(extra.items()):
             r=extra_obs[(m,p)]; codes=", ".join(f"{c}x{r['statuses'][c]}" for c in sorted(r["statuses"],key=lambda x:int(x) if x.isdigit() else 999)); w.writerow([m,p,n,codes])
+    with (a.out/"filtered-har-routes.csv").open("w",newline="",encoding="utf-8-sig") as f:
+        w=csv.writer(f); w.writerow(["method","path","requests","filter_reason"])
+        for (m,p,reason),count in sorted(filtered.items()): w.writerow([m,p,count,reason])
     mapped=sum(r["count"] for r in obs.values()); matched_ops=sum(1 for op in ops if obs[(op["method"],op["path"])]["count"])
     servers=", ".join(x.get("url","") for x in doc.get("servers",[])) or "not declared"
     research_routes=len(ops)+len(extra)
-    lines=["# OpenAPI/HAR preparation","",f"- OpenAPI {doc.get('openapi','unknown')}: {len(doc.get('paths',{}))} paths, {len(ops)} operations.",f"- Inventory: {research_routes} routes/operations, including {len(extra)} HAR-only routes absent from OpenAPI.",f"- Selected API server: `{base_url}`.",f"- HAR API entries: {api_count}; matched to {matched_ops} OpenAPI operations ({mapped} requests); HAR-only: {sum(extra.values())} requests on {len(extra)} routes.","- Only names, counts, and status codes are exported; request values, cookies, credentials, and tokens are omitted.","- Read-only preparation: no HTTP calls, replay, or fuzzing.","","## HAR routes absent from OpenAPI","\n"]
+    lines=["# OpenAPI/HAR preparation","",f"- OpenAPI {doc.get('openapi','unknown')}: {len(doc.get('paths',{}))} paths, {len(ops)} operations.",f"- Inventory: {research_routes} routes/operations, including {len(extra)} HAR-only routes absent from OpenAPI.",f"- Selected API server: `{base_url}`.",f"- HAR API entries: {api_count}; matched to {matched_ops} OpenAPI operations ({mapped} requests); HAR-only: {sum(extra.values())} requests on {len(extra)} routes.",f"- Filtered likely frontend/static traffic: {sum(filtered.values())} requests across {len(filtered)} routes; see `filtered-har-routes.csv`.","- Only names, counts, and status codes are exported; request values, cookies, credentials, and tokens are omitted.","- Read-only preparation: no HTTP calls, replay, or fuzzing.","","## HAR routes absent from OpenAPI","\n"]
     lines += [f"- `{m} {p}` — {n} request(s)" for (m,p),n in sorted(extra.items())] if extra else ["- None."]
-    lines += ["","Files: `endpoint-inventory.csv` (all OpenAPI operations plus HAR-only routes), `unmapped-har-routes.csv` (HAR-only route details).",""]
+    lines += ["","Files: `endpoint-inventory.csv` (all OpenAPI operations plus likely API HAR-only routes), `unmapped-har-routes.csv` (unmapped API routes), `filtered-har-routes.csv` (excluded likely frontend/static routes).",""]
     (a.out/"README.md").write_text("\n".join(lines),encoding="utf-8")
     print(f"Inventory: {len(ops)+len(extra)} rows ({len(ops)} OpenAPI + {len(extra)} HAR-only); HAR requests: {api_count} total, {mapped} matched, {sum(extra.values())} HAR-only.")
     print(f"Reports written to: {a.out}")

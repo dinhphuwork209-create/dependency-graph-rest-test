@@ -2,36 +2,22 @@
   "graph_version": 2,
   "source_model": "api-model.json",
   "counts": {
-    "nodes": 61,
+    "nodes": 48,
     "edges": 37,
     "candidate_edges": 37,
     "rejected_matches": 26,
-    "operations_observed_in_har": 36
+    "operations_observed_in_har": 23
   },
   "nodes": [
     {
-      "id": "har_only_get_45",
-      "method": "GET",
-      "path": "/%F0%9F%91%A4",
-      "observed_har_requests": 3,
-      "schema_status": "unknown_from_inventory_only"
-    },
-    {
-      "id": "har_only_get_46",
-      "method": "GET",
-      "path": "/%F0%9F%A4%96",
-      "observed_har_requests": 8,
-      "schema_status": "unknown_from_inventory_only"
-    },
-    {
-      "id": "har_only_post_59",
+      "id": "har_only_post_46",
       "method": "POST",
       "path": "/chatbot/genai/reset",
       "observed_har_requests": 1,
       "schema_status": "unknown_from_inventory_only"
     },
     {
-      "id": "har_only_get_47",
+      "id": "har_only_get_45",
       "method": "GET",
       "path": "/chatbot/genai/state",
       "observed_har_requests": 2,
@@ -129,7 +115,7 @@
       "schema_status": "from_openapi"
     },
     {
-      "id": "har_only_post_60",
+      "id": "har_only_post_47",
       "method": "POST",
       "path": "/identity/api/auth/verify",
       "observed_har_requests": 7,
@@ -150,7 +136,7 @@
       "schema_status": "from_openapi"
     },
     {
-      "id": "har_only_post_61",
+      "id": "har_only_post_48",
       "method": "POST",
       "path": "/identity/api/v2/user/change-phone-number",
       "observed_har_requests": 2,
@@ -246,83 +232,6 @@
       "path": "/identity/api/v2/vehicle/{vehicleId}/location",
       "observed_har_requests": 0,
       "schema_status": "from_openapi"
-    },
-    {
-      "id": "har_only_get_48",
-      "method": "GET",
-      "path": "/images/favicon.ico",
-      "observed_har_requests": 2,
-      "schema_status": "unknown_from_inventory_only"
-    },
-    {
-      "id": "har_only_get_49",
-      "method": "GET",
-      "path": "/images/logo192.png",
-      "observed_har_requests": 2,
-      "schema_status": "unknown_from_inventory_only"
-    },
-    {
-      "id": "har_only_get_50",
-      "method": "GET",
-      "path": "/images/seat.svg",
-      "observed_har_requests": 4,
-      "schema_status": "unknown_from_inventory_only"
-    },
-    {
-      "id": "har_only_get_51",
-      "method": "GET",
-      "path": "/images/wheel.svg",
-      "observed_har_requests": 4,
-      "schema_status": "unknown_from_inventory_only"
-    },
-    {
-      "id": "har_only_get_52",
-      "method": "GET",
-      "path": "/login",
-      "observed_har_requests": 1,
-      "schema_status": "unknown_from_inventory_only"
-    },
-    {
-      "id": "har_only_get_53",
-      "method": "GET",
-      "path": "/manifest.json",
-      "observed_har_requests": 2,
-      "schema_status": "unknown_from_inventory_only"
-    },
-    {
-      "id": "har_only_get_54",
-      "method": "GET",
-      "path": "/my-profile",
-      "observed_har_requests": 1,
-      "schema_status": "unknown_from_inventory_only"
-    },
-    {
-      "id": "har_only_get_55",
-      "method": "GET",
-      "path": "/static/css/main.dd33429d.css",
-      "observed_har_requests": 2,
-      "schema_status": "unknown_from_inventory_only"
-    },
-    {
-      "id": "har_only_get_56",
-      "method": "GET",
-      "path": "/static/js/main.8c78208c.js",
-      "observed_har_requests": 2,
-      "schema_status": "unknown_from_inventory_only"
-    },
-    {
-      "id": "har_only_get_57",
-      "method": "GET",
-      "path": "/static/media/chatbot.a61725c2f5501ec93ec086b78faf4499.svg",
-      "observed_har_requests": 2,
-      "schema_status": "unknown_from_inventory_only"
-    },
-    {
-      "id": "har_only_get_58",
-      "method": "GET",
-      "path": "/static/media/default_profile_pic.ef3972048d3c6a3e08d1.png",
-      "observed_har_requests": 2,
-      "schema_status": "unknown_from_inventory_only"
     },
     {
       "id": "get_workshop_users_all",
@@ -477,6 +386,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -506,6 +416,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -514,8 +425,15 @@
       "to": "get_order_byID",
       "type": "candidate_data_dependency",
       "field": "order_id",
-      "confidence": "candidate",
+      "confidence": "har_observed_candidate",
       "evidence": [
+        {
+          "field": "order_id",
+          "producer_field": "id",
+          "producer_field_source": "har_observed_response_value",
+          "consumer_field_source": "har_observed_request_value",
+          "basis": "Exact identifier value equality observed in local HAR captures."
+        },
         {
           "field": "order_id",
           "producer_field": "id",
@@ -553,6 +471,7 @@
             "request_field": "order_id"
           }
         ],
+        "binding_status": "unique_target_field",
         "values_redacted": true
       }
     },
@@ -561,8 +480,15 @@
       "to": "return_order",
       "type": "candidate_data_dependency",
       "field": "order_id",
-      "confidence": "candidate",
+      "confidence": "har_observed_candidate",
       "evidence": [
+        {
+          "field": "order_id",
+          "producer_field": "id",
+          "producer_field_source": "har_observed_response_value",
+          "consumer_field_source": "har_observed_request_value",
+          "basis": "Exact identifier value equality observed in local HAR captures."
+        },
         {
           "field": "order_id",
           "producer_field": "id",
@@ -626,6 +552,7 @@
             "request_field": "order_id"
           }
         ],
+        "binding_status": "unique_target_field",
         "values_redacted": true
       }
     },
@@ -668,6 +595,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -697,6 +625,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -739,6 +668,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -781,6 +711,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -823,6 +754,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -865,6 +797,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -907,6 +840,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -915,8 +849,15 @@
       "to": "get_profile_video",
       "type": "candidate_data_dependency",
       "field": "video_id",
-      "confidence": "candidate",
+      "confidence": "har_observed_candidate",
       "evidence": [
+        {
+          "field": "video_id",
+          "producer_field": "video_id",
+          "producer_field_source": "har_observed_response_value",
+          "consumer_field_source": "har_observed_request_value",
+          "basis": "Exact identifier value equality observed in local HAR captures."
+        },
         {
           "field": "video_id",
           "producer_field": "video_id",
@@ -954,6 +895,7 @@
             "request_field": "video_id"
           }
         ],
+        "binding_status": "unique_target_field",
         "values_redacted": true
       }
     },
@@ -1022,6 +964,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1064,6 +1007,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1071,9 +1015,24 @@
       "from": "get_order_byID",
       "to": "return_order",
       "type": "candidate_data_dependency",
-      "field": "",
+      "field": "order_id",
       "confidence": "har_observed_candidate",
-      "evidence": [],
+      "evidence": [
+        {
+          "field": "order_id",
+          "producer_field": "order.id",
+          "producer_field_source": "har_observed_response_value",
+          "consumer_field_source": "har_observed_request_value",
+          "basis": "Exact identifier value equality observed in local HAR captures."
+        },
+        {
+          "field": "order_id",
+          "producer_field": "payment.order_id",
+          "producer_field_source": "har_observed_response_value",
+          "consumer_field_source": "har_observed_request_value",
+          "basis": "Exact identifier value equality observed in local HAR captures."
+        }
+      ],
       "har_evidence": {
         "chronological_precedence_count": 2,
         "adjacent_call_count": 0,
@@ -1088,6 +1047,7 @@
             "request_field": "order_id"
           }
         ],
+        "binding_status": "unique_target_field",
         "values_redacted": true
       }
     },
@@ -1117,6 +1077,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1159,6 +1120,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1188,6 +1150,7 @@
         "adjacent_call_count": 3,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1230,6 +1193,7 @@
         "adjacent_call_count": 1,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1281,6 +1245,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1310,6 +1275,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1317,9 +1283,17 @@
       "from": "get_post",
       "to": "post_comment",
       "type": "candidate_data_dependency",
-      "field": "",
+      "field": "postId",
       "confidence": "har_observed_candidate",
-      "evidence": [],
+      "evidence": [
+        {
+          "field": "postId",
+          "producer_field": "id",
+          "producer_field_source": "har_observed_response_value",
+          "consumer_field_source": "har_observed_request_value",
+          "basis": "Exact identifier value equality observed in local HAR captures."
+        }
+      ],
       "har_evidence": {
         "chronological_precedence_count": 2,
         "adjacent_call_count": 1,
@@ -1330,6 +1304,7 @@
             "request_field": "postId"
           }
         ],
+        "binding_status": "unique_target_field",
         "values_redacted": true
       }
     },
@@ -1369,9 +1344,10 @@
       ],
       "har_evidence": {
         "chronological_precedence_count": 4,
-        "adjacent_call_count": 1,
+        "adjacent_call_count": 3,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1401,6 +1377,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1430,6 +1407,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1459,6 +1437,7 @@
         "adjacent_call_count": 2,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1488,6 +1467,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1517,6 +1497,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1559,6 +1540,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1601,6 +1583,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1630,6 +1613,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1659,6 +1643,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1688,6 +1673,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1717,6 +1703,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1746,6 +1733,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     },
@@ -1788,6 +1776,7 @@
         "adjacent_call_count": 0,
         "matching_identifier_value_count": 0,
         "matching_identifier_fields": [],
+        "binding_status": "no_value_match",
         "values_redacted": true
       }
     }

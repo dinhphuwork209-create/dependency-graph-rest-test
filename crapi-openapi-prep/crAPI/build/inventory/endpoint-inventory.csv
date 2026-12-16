@@ -43,20 +43,7 @@ OpenAPI,PUT,/workshop/api/shop/orders/{order_id},update_order,"order_id:path, pr
 OpenAPI,GET,/workshop/api/shop/products,get_products,,,7,200x7,"limit, offset","count, credit, next_offset, previous_offset, products"
 OpenAPI,POST,/workshop/api/shop/products,add_new_product,"name:body, price:body, image_url:body",application/json,0,,,
 OpenAPI,GET,/workshop/api/shop/return_qr_code,get_workshop_qr_code,Accept:header,,1,200x1,,
-HAR-only (not in OpenAPI),GET,/%F0%9F%91%A4,,,,3,404x3,,
-HAR-only (not in OpenAPI),GET,/%F0%9F%A4%96,,,,8,404x8,,
 HAR-only (not in OpenAPI),GET,/chatbot/genai/state,,,,2,200x2,,"initialized, message"
-HAR-only (not in OpenAPI),GET,/images/favicon.ico,,,,2,200x2,,
-HAR-only (not in OpenAPI),GET,/images/logo192.png,,,,2,200x2,,
-HAR-only (not in OpenAPI),GET,/images/seat.svg,,,,4,200x4,,
-HAR-only (not in OpenAPI),GET,/images/wheel.svg,,,,4,200x4,,
-HAR-only (not in OpenAPI),GET,/login,,,,1,200x1,,
-HAR-only (not in OpenAPI),GET,/manifest.json,,,,2,200x2,,"background_color, display, icons, name, short_name, start_url, theme_color"
-HAR-only (not in OpenAPI),GET,/my-profile,,,,1,200x1,,
-HAR-only (not in OpenAPI),GET,/static/css/main.dd33429d.css,,,,2,200x2,,
-HAR-only (not in OpenAPI),GET,/static/js/main.8c78208c.js,,,,2,200x2,,
-HAR-only (not in OpenAPI),GET,/static/media/chatbot.a61725c2f5501ec93ec086b78faf4499.svg,,,,2,200x2,,
-HAR-only (not in OpenAPI),GET,/static/media/default_profile_pic.ef3972048d3c6a3e08d1.png,,,,2,200x2,,
 HAR-only (not in OpenAPI),POST,/chatbot/genai/reset,,,,1,200x1,,"initialized, message"
 HAR-only (not in OpenAPI),POST,/identity/api/auth/verify,,,,7,200x7,token,"message, status"
 HAR-only (not in OpenAPI),POST,/identity/api/v2/user/change-phone-number,,,,2,200x2,"new_number, old_number","message, status"
