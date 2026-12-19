@@ -3,10 +3,10 @@
     "name":  "crapi",
     "base_url":  "http://localhost:8888",
     "allowed_host":  "localhost",
-    "openapi":  "C:\\Fuzzing\\crapi-openapi-prep\\crAPI\\inputs\\crapi-openapi-spec.json",
+    "openapi":  "inputs/crapi-openapi-spec.json",
     "har_files":  [
-                      "C:\\Fuzzing\\crapi-openapi-prep\\crAPI\\inputs\\127.0.0.1.har",
-                      "C:\\Fuzzing\\crapi-openapi-prep\\crAPI\\inputs\\localhost.har"
+                      "inputs/127.0.0.1.har",
+                      "inputs/localhost.har"
                   ],
     "build_dir":  "build"
 }

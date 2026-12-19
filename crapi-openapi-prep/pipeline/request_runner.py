@@ -29,8 +29,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import mimetypes
 import os
 import re
+import secrets
 import sys
 import time
 from datetime import datetime, timezone
@@ -43,6 +45,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 TOKEN_RE = re.compile(r"\{\{(input|auth)\.([^{}]+)}}")
 LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1"}
+MAX_MULTIPART_FILE_BYTES = 10 * 1024 * 1024
 
 STATUS_DETAILS = {
     200: ("success", "ok", "Thành công"),
@@ -316,11 +319,19 @@ def request_once(method: str, url: str, headers: dict[str, str], body: Any,
         content_type = next(
             (v for k, v in headers.items() if k.lower() == "content-type"), ""
         )
-        if "json" not in content_type.lower():
+        if "multipart/form-data" in content_type.lower():
+            if not isinstance(body, dict):
+                raise ValueError("Multipart request body must be an object of form fields")
+            boundary = "----crapi-" + secrets.token_hex(16)
+            encoded_body = encode_multipart_form(body, boundary)
+            headers = {key: value for key, value in headers.items() if key.lower() != "content-type"}
+            headers["Content-Type"] = f"multipart/form-data; boundary={boundary}"
+        elif "json" in content_type.lower():
+            encoded_body = json.dumps(body, ensure_ascii=False).encode("utf-8")
+        else:
             raise ValueError(
-                f"This runner version sends JSON bodies only; got {content_type!r}"
+                f"This runner sends JSON or multipart/form-data bodies; got {content_type!r}"
             )
-        encoded_body = json.dumps(body, ensure_ascii=False).encode("utf-8")
 
     request = Request(url, data=encoded_body, headers=headers, method=method)
     try:
@@ -336,6 +347,40 @@ def request_once(method: str, url: str, headers: dict[str, str], body: Any,
     except URLError as error:
         # Avoid echoing full request data or authorization headers in errors.
         raise RuntimeError(f"Connection failed: {error.reason}") from None
+
+
+def encode_multipart_form(body: dict[str, Any], boundary: str) -> bytes:
+    """Encode bounded form fields; local files require an explicit $file marker."""
+    chunks = []
+    for name, value in body.items():
+        field_name = str(name)
+        if any(char in field_name for char in '\r\n"'):
+            raise ValueError("Invalid multipart field name")
+        chunks.append(f"--{boundary}\r\n".encode("ascii"))
+        if isinstance(value, dict) and set(value) == {"$file"}:
+            file_path = Path(str(value["$file"])).expanduser()
+            if not file_path.is_file():
+                raise ValueError(f"Multipart file is missing for field {field_name!r}")
+            size = file_path.stat().st_size
+            if size > MAX_MULTIPART_FILE_BYTES:
+                raise ValueError("Multipart file exceeds the 10 MiB safety limit")
+            filename = file_path.name.replace('"', "_").replace("\r", "_").replace("\n", "_")
+            media_type = mimetypes.guess_type(filename)[0] or "application/octet-stream"
+            file_headers = (
+                f'Content-Disposition: form-data; name="{field_name}"; filename="{filename}"\r\n'
+                f"Content-Type: {media_type}\r\n\r\n"
+            )
+            chunks.append(file_headers.encode("utf-8"))
+            chunks.append(file_path.read_bytes())
+            chunks.append(b"\r\n")
+        else:
+            chunks.append(
+                f'Content-Disposition: form-data; name="{field_name}"\r\n\r\n'.encode("utf-8")
+            )
+            chunks.append(str(value).encode("utf-8"))
+            chunks.append(b"\r\n")
+    chunks.append(f"--{boundary}--\r\n".encode("ascii"))
+    return b"".join(chunks)
 
 
 class NoRedirectHandler(HTTPRedirectHandler):
@@ -447,10 +492,9 @@ def run(plan: dict[str, Any], workflow: dict[str, Any], *, execute: bool,
             content_type = next(
                 (v for k, v in headers.items() if k.lower() == "content-type"), ""
             )
-            if "json" not in content_type.lower():
+            if not any(kind in content_type.lower() for kind in ("json", "multipart/form-data")):
                 raise ValueError(
-                    f"{operation_id} uses {content_type!r}; multipart/form bodies "
-                    "are not supported by this runner version"
+                    f"{operation_id} uses unsupported request content type {content_type!r}"
                 )
 
         started = time.monotonic()

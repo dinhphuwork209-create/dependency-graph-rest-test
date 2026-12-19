@@ -1,0 +1,19 @@
+{
+  "name": "PortSwigger Academy PostgreSQL blind SQLi timing lab",
+  "base_url": "https://REPLACE-WITH-YOUR-ACTIVE-LAB-HOST",
+  "probe_catalog": "injection-payload-catalog.json",
+  "cases": [
+    {
+      "id": "sqli-tracking-cookie-time-oracle",
+      "class": "SQL injection, time-based blind",
+      "method": "GET",
+      "path": "/",
+      "headers": {
+        "Cookie": "${ENV:PORTSWIGGER_COOKIE}"
+      },
+      "inject": "cookie.TrackingId",
+      "baseline": "probe",
+      "probe_ids": ["sqli-time-postgres-delay-2s"]
+    }
+  ]
+}

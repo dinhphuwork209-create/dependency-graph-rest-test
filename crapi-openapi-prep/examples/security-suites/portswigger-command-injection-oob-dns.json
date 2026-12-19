@@ -1,0 +1,25 @@
+{
+  "name": "PortSwigger Academy blind OS command injection DNS canary lab",
+  "base_url": "https://REPLACE-WITH-YOUR-ACTIVE-LAB-HOST",
+  "probe_catalog": "injection-payload-catalog.json",
+  "cases": [
+    {
+      "id": "command-injection-stock-check-dns-canary",
+      "class": "OS command injection, OOB DNS",
+      "method": "POST",
+      "path": "/product/stock",
+      "headers": {
+        "Cookie": "${ENV:PORTSWIGGER_COOKIE}"
+      },
+      "content_type": "application/x-www-form-urlencoded",
+      "body": {
+        "productId": "1",
+        "storeId": "1"
+      },
+      "inject": "body.storeId",
+      "baseline": "1",
+      "state_changing": false,
+      "probe_ids": ["command-oob-dns-canary", "command-oob-dns-semicolon-canary"]
+    }
+  ]
+}

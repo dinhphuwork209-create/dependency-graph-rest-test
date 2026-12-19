@@ -1,0 +1,22 @@
+{
+  "name": "PortSwigger Academy SQL injection differential lab",
+  "base_url": "https://REPLACE-WITH-YOUR-ACTIVE-LAB-HOST",
+  "probe_catalog": "injection-payload-catalog.json",
+  "cases": [
+    {
+      "id": "sqli-category-syntax-and-boolean-differential",
+      "class": "SQL injection",
+      "method": "GET",
+      "path": "/filter",
+      "headers": {
+        "Cookie": "${ENV:PORTSWIGGER_COOKIE}"
+      },
+      "query": {
+        "category": "Gifts"
+      },
+      "inject": "query.category",
+      "baseline": "Gifts",
+      "probe_ids": ["sqli-error-quote", "sqli-error-double-quote", "sqli-error-empty-quote-pair", "sqli-error-close-paren-quote", "sqli-boolean-true", "sqli-boolean-false"]
+    }
+  ]
+}

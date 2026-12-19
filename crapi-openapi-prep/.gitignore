@@ -2,4 +2,5 @@ __pycache__/
 *.py[cod]
 crAPI/build/
 projects/*/build/
+**/multi-agent-config.json
 **/*runtime-state*.json

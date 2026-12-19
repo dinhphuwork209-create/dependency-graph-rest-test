@@ -2,10 +2,15 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 from typing import Any
 
 from .llm_planner import recommend_next_request, run_recommendation
+from .agents import (
+    analyze_response, audit_request, audit_response, configure_request,
+    llm_audit_request, llm_audit_response,
+)
 
 
 def run_llm_loop(
@@ -25,6 +30,10 @@ def run_llm_loop(
     timeout: float = 10,
     delay: float = 0.2,
     completion=None,
+    agent_llms: dict[str, dict[str, str]] | None = None,
+    file_inputs: dict[str, str] | None = None,
+    initial_operation: str | None = None,
+    allowed_write_operations: set[str] | None = None,
 ) -> dict[str, Any]:
     """Recommend one step at a time; preview once by default, execute only when opted in."""
     if max_steps < 1 or max_steps > 20:
@@ -44,6 +53,9 @@ def run_llm_loop(
             "request_plan": request_plan,
             "state": current_state,
             "goal": goal,
+            "provider": (agent_llms or {}).get("request"),
+            "file_inputs": file_inputs,
+            "eligible_operation_ids": {initial_operation} if index == 1 and initial_operation else None,
         }
         if completion is not None:
             call_kwargs["completion"] = completion
@@ -60,28 +72,73 @@ def run_llm_loop(
 
         operation = proposal["operation"]
         operation_id = operation["operation_id"]
+        write_permission = allow_writes and (
+            allowed_write_operations is None or operation_id in allowed_write_operations
+        )
+        preview = configure_request(
+            recommendation=recommendation,
+            request_plan=request_plan,
+            graph=graph,
+            base_url=base_url,
+            allowed_hosts=allowed_hosts,
+            timeout=timeout,
+        )
+        request_audit = audit_request(
+            recommendation, preview, execute=execute, allow_writes=write_permission
+        )
+        if request_audit["passed"] and agent_llms and "audit" in agent_llms:
+            try:
+                model_review = llm_audit_request(
+                    recommendation,
+                    preview,
+                    llm=agent_llms["audit"],
+                    goal=goal,
+                    execute=execute,
+                    allow_writes=write_permission,
+                )
+                request_audit["model_review"] = model_review
+                if model_review["decision"] == "block":
+                    request_audit["passed"] = False
+                    request_audit["findings"].append({"severity": "error", "code": "audit_agent_blocked"})
+            except (ValueError, RuntimeError, OSError) as error:
+                request_audit["passed"] = False
+                request_audit["findings"].append({"severity": "error", "code": "audit_agent_unavailable"})
+                request_audit["model_error"] = str(error)
+        if not request_audit["passed"]:
+            iterations.append({
+                "iteration": index,
+                "decision": "blocked_by_audit",
+                "operation_id": operation_id,
+                "request_agent": {
+                    "operation_id": operation_id,
+                    "feedback_from_response_agent": current_state.get("agent_feedback"),
+                    "preview": preview,
+                },
+                "response_agent": analyze_response(None),
+                "audit_agent": {"request": request_audit},
+            })
+            stop_reason = "request_audit_blocked"
+            break
         if not execute:
-            preview = run_recommendation(
-                recommendation=recommendation,
-                request_plan=request_plan,
-                graph=graph,
-                base_url=base_url,
-                allowed_hosts=allowed_hosts,
-                execute=False,
-                timeout=timeout,
-            )
             iterations.append({
                 "iteration": index,
                 "decision": "continue",
                 "operation_id": operation_id,
                 "reason": proposal.get("reason"),
                 "confidence": proposal.get("confidence"),
+                "request_agent": {
+                    "operation_id": operation_id,
+                    "feedback_from_response_agent": current_state.get("agent_feedback"),
+                    "preview": preview,
+                },
+                "response_agent": analyze_response(None),
+                "audit_agent": {"request": request_audit, "response": None},
                 "run": preview,
             })
             stop_reason = "preview_requires_response_before_next_recommendation"
             break
 
-        if operation.get("write_operation") and not allow_writes:
+        if operation.get("write_operation") and not write_permission:
             iterations.append({
                 "iteration": index,
                 "decision": "continue",
@@ -117,22 +174,63 @@ def run_llm_loop(
             stop_reason = "execution_error"
             break
         requests_sent += step_run.get("http_requests_sent", 0)
-        status = (step_run.get("workflow_summary") or {}).get("status", "unknown")
+        try:
+            response_analysis = analyze_response(
+                step_run,
+                llm=(agent_llms or {}).get("response"),
+            )
+        except (ValueError, RuntimeError, OSError) as error:
+            response_analysis = analyze_response(step_run)
+            response_analysis["llm_error"] = str(error)
+        response_audit = audit_response(step_run)
+        if response_audit["passed"] and agent_llms and "audit" in agent_llms:
+            try:
+                model_review = llm_audit_response(step_run, llm=agent_llms["audit"])
+                response_audit["model_review"] = model_review
+                if model_review["decision"] == "block":
+                    response_audit["passed"] = False
+                    response_audit["findings"].append({"severity": "error", "code": "audit_agent_blocked"})
+            except (ValueError, RuntimeError, OSError) as error:
+                response_audit["passed"] = False
+                response_audit["findings"].append({"severity": "error", "code": "audit_agent_unavailable"})
+                response_audit["model_error"] = str(error)
+        status = response_analysis.get("status", "unknown")
         iterations.append({
             "iteration": index,
             "decision": "continue",
             "operation_id": operation_id,
             "reason": proposal.get("reason"),
             "confidence": proposal.get("confidence"),
+            "request_agent": {
+                "operation_id": operation_id,
+                "feedback_from_response_agent": current_state.get("agent_feedback"),
+                "preview": preview,
+            },
+            "response_agent": response_analysis,
+            "audit_agent": {"request": request_audit, "response": response_audit},
             "run": step_run,
         })
+        if not response_audit["passed"]:
+            stop_reason = "response_audit_blocked"
+            break
         if state_output and state_output.is_file():
             current_state = json.loads(state_output.read_text(encoding="utf-8-sig"))
+        current_state["agent_feedback"] = {
+            key: response_analysis[key]
+            for key in (
+                "status", "http_status", "status_classification", "assertions_passed",
+                "assertions_failed", "response_keys", "dependency_status",
+                "recommended_adjustment",
+            )
+            if key in response_analysis
+        }
         if (step_run.get("workflow_summary") or {}).get("steps_with_response", 0) == 0:
             stop_reason = "no_response_to_analyze"
             break
         stop_reason = "response_outcome_" + str(status)
         stop_reason = "max_steps_reached"
+        if delay > 0 and index < max_steps:
+            time.sleep(delay)
 
     return {
         "loop_report_version": 1,
@@ -148,5 +246,6 @@ def run_llm_loop(
             "Preview makes one recommendation and renders one request; it cannot continue without a real response.",
             "LLM sees sanitized status/field metadata and dependency edges, not saved variable values or response bodies.",
             "API requests execute only with --execute; write operations additionally require --allow-writes.",
+            "Request, response, and audit agents have separate report sections; execution stays behind request_runner.",
         ],
     }

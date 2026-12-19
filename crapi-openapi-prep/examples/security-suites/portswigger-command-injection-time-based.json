@@ -1,0 +1,25 @@
+{
+  "name": "PortSwigger Academy blind OS command injection timing lab",
+  "base_url": "https://REPLACE-WITH-YOUR-ACTIVE-LAB-HOST",
+  "probe_catalog": "injection-payload-catalog.json",
+  "cases": [
+    {
+      "id": "command-injection-stock-check-time-oracle",
+      "class": "OS command injection, time-based blind",
+      "method": "POST",
+      "path": "/product/stock",
+      "headers": {
+        "Cookie": "${ENV:PORTSWIGGER_COOKIE}"
+      },
+      "content_type": "application/x-www-form-urlencoded",
+      "body": {
+        "productId": "1",
+        "storeId": "1"
+      },
+      "inject": "body.storeId",
+      "baseline": "1",
+      "state_changing": false,
+      "probe_ids": ["command-time-sleep-2s", "command-time-sleep-semicolon-2s"]
+    }
+  ]
+}

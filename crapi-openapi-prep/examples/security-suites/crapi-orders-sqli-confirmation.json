@@ -1,0 +1,26 @@
+{
+  "name": "crAPI order ID SQLi confirmation",
+  "goal": "Confirm or reject a boolean SQL injection oracle on one known-valid order ID using a stable baseline and a paired true/false condition.",
+  "probe_catalog": "injection-payload-catalog.json",
+  "cases": [
+    {
+      "id": "crapi-order-id-sqli-boolean-confirmation",
+      "class": "SQL injection",
+      "method": "GET",
+      "path": "/workshop/api/shop/orders/{order_id}",
+      "path_params": {
+        "order_id": "1"
+      },
+      "headers": {
+        "Authorization": "${ENV:API_AUTHORIZATION}"
+      },
+      "inject": "path.order_id",
+      "baseline": "${ENV:CRAPI_ORDER_ID}",
+      "probe_ids": [
+        "sqli-boolean-true",
+        "sqli-boolean-false"
+      ],
+      "state_changing": false
+    }
+  ]
+}

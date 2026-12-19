@@ -65,6 +65,9 @@ def seed_value(name: str, schema: dict[str, Any]) -> tuple[bool, Any, str]:
     if has_example:
         return True, value, "from_openapi_example_default_or_enum"
 
+    if str(schema.get("format", "")).lower() == "binary":
+        return False, None, "binary_field_requires_an_explicit_local_file"
+
     if _identifier_field(name, schema):
         return False, None, "identifier_requires_dependency_or_explicit_example"
     if schema.get("pattern"):

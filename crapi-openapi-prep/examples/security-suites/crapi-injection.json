@@ -1,0 +1,42 @@
+{
+  "name": "crAPI SQLi and NoSQLi detection probes",
+  "base_url": "http://localhost:8888",
+  "probe_catalog": "injection-payload-catalog.json",
+  "cases": [
+    {
+      "id": "crapi-nosqli-validate-coupon",
+      "class": "NoSQL injection",
+      "method": "POST",
+      "path": "/community/api/v2/coupon/validate-coupon",
+      "headers": {
+        "Authorization": "${ENV:API_AUTHORIZATION}"
+      },
+      "content_type": "application/json",
+      "body": {
+        "coupon_code": "INJECTION_PROBE_INVALID"
+      },
+      "inject": "body.coupon_code",
+      "baseline": "INJECTION_PROBE_INVALID",
+      "state_changing": false,
+      "probe_ids": ["nosql-ne-impossible", "nosql-regex-exact", "nosql-operator-gt-empty", "nosql-operator-exists-true"]
+    },
+    {
+      "id": "crapi-sqli-apply-coupon-syntax",
+      "class": "SQL injection",
+      "method": "POST",
+      "path": "/workshop/api/shop/apply_coupon",
+      "headers": {
+        "Authorization": "${ENV:API_AUTHORIZATION}"
+      },
+      "content_type": "application/json",
+      "body": {
+        "coupon_code": "INJECTION_PROBE_INVALID",
+        "amount": 0
+      },
+      "inject": "body.coupon_code",
+      "baseline": "INJECTION_PROBE_INVALID",
+      "probe_ids": ["sqli-error-single-quote-suffix", "sqli-error-double-quote-suffix", "sqli-error-quote", "sqli-error-double-quote", "sqli-error-close-paren-quote"],
+      "state_changing": true
+    }
+  ]
+}
